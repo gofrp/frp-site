@@ -30,14 +30,14 @@ Format You can use any format you like among TOML/YAML/JSON to write configurati
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="Configuration File">
   <meta itemprop="description" content="Starting from v0.52.0, frp began supporting TOML, YAML, and JSON as configuration file formats.
 Please note that INI has been deprecated and will be removed in future releases. New features can only be used in TOML, YAML, or JSON. Users who wish to use these new features should switch their configuration format accordingly.
 Format You can use any format you like among TOML/YAML/JSON to write configuration files, and frp will automatically adapt and parse them.">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="512">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="534">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Configuration File">
   <meta name="twitter:description" content="Starting from v0.52.0, frp began supporting TOML, YAML, and JSON as configuration file formats.
@@ -162,7 +162,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -186,7 +186,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -512,7 +512,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">localIP</span> <span class="p">=</span> <span class="s2">&#34;127.0.0.1&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">localPort</span> <span class="p">=</span> <span class="mi">22</span>
 </span></span><span class="line"><span class="cl"><span class="nx">remotePort</span> <span class="p">=</span> <span class="mi">6000</span>
-</span></span></code></pre></div><p>The same client can configure multiple proxies, but the name must be unique.</p>
+</span></span></code></pre></div><p>The same client can configure multiple proxies, but the name must be unique. Starting from v0.70.0, duplicate proxy or visitor names in configuration files are rejected with an error instead of silently overwriting earlier entries.</p>
 <p>Between different clients, proxy name uniqueness can be ensured by configuring different user values.</p>
 <h2 id="template-rendering">Template Rendering</h2>
 <p>Configuration files support template rendering using environment variables, with template format adopting Go&rsquo;s standard format.</p>
@@ -577,7 +577,7 @@ var _hmt = _hmt || [];
 <p>Since frp currently supports many features and configuration items, feature parameters not listed in the documentation can be viewed in <a href="../../../reference">Reference</a>.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

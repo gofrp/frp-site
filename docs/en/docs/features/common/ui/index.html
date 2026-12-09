@@ -19,34 +19,34 @@
 
 <title>Web Interface | frp</title>
 <meta name="description" content="Currently, frpc and frps have built-in corresponding web interfaces for user convenience.
-Server Dashboard The server Dashboard allows users to view frp status and proxy statistics through a browser.
-Note: Dashboard has not been optimized for displaying large amounts of proxy data. If you experience slow Dashboard access, please do not enable this feature.
-You need to specify the port used by the dashboard service in frps.toml to enable this feature:">
+Server Dashboard The server Dashboard provides a web interface (with dark mode support) to inspect frps status, connected and offline clients, proxy lists, and traffic statistics. Since v0.70.0, client and proxy views use server-side pagination, search, and proxy type filtering.
+You need to specify the port used by the dashboard service in frps.toml to enable this feature:
+# Default is 127.">
 <meta property="og:url" content="/en/docs/features/common/ui/">
   <meta property="og:site_name" content="frp">
   <meta property="og:title" content="Web Interface">
   <meta property="og:description" content="Currently, frpc and frps have built-in corresponding web interfaces for user convenience.
-Server Dashboard The server Dashboard allows users to view frp status and proxy statistics through a browser.
-Note: Dashboard has not been optimized for displaying large amounts of proxy data. If you experience slow Dashboard access, please do not enable this feature.
-You need to specify the port used by the dashboard service in frps.toml to enable this feature:">
+Server Dashboard The server Dashboard provides a web interface (with dark mode support) to inspect frps status, connected and offline clients, proxy lists, and traffic statistics. Since v0.70.0, client and proxy views use server-side pagination, search, and proxy type filtering.
+You need to specify the port used by the dashboard service in frps.toml to enable this feature:
+# Default is 127.">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="Web Interface">
   <meta itemprop="description" content="Currently, frpc and frps have built-in corresponding web interfaces for user convenience.
-Server Dashboard The server Dashboard allows users to view frp status and proxy statistics through a browser.
-Note: Dashboard has not been optimized for displaying large amounts of proxy data. If you experience slow Dashboard access, please do not enable this feature.
-You need to specify the port used by the dashboard service in frps.toml to enable this feature:">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="359">
+Server Dashboard The server Dashboard provides a web interface (with dark mode support) to inspect frps status, connected and offline clients, proxy lists, and traffic statistics. Since v0.70.0, client and proxy views use server-side pagination, search, and proxy type filtering.
+You need to specify the port used by the dashboard service in frps.toml to enable this feature:
+# Default is 127.">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="409">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Web Interface">
   <meta name="twitter:description" content="Currently, frpc and frps have built-in corresponding web interfaces for user convenience.
-Server Dashboard The server Dashboard allows users to view frp status and proxy statistics through a browser.
-Note: Dashboard has not been optimized for displaying large amounts of proxy data. If you experience slow Dashboard access, please do not enable this feature.
-You need to specify the port used by the dashboard service in frps.toml to enable this feature:">
+Server Dashboard The server Dashboard provides a web interface (with dark mode support) to inspect frps status, connected and offline clients, proxy lists, and traffic statistics. Since v0.70.0, client and proxy views use server-side pagination, search, and proxy type filtering.
+You need to specify the port used by the dashboard service in frps.toml to enable this feature:
+# Default is 127.">
 
 
 
@@ -166,7 +166,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -190,7 +190,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -460,7 +460,11 @@ var _hmt = _hmt || [];
 
             <div class="td-toc"><nav id="TableOfContents">
   <ul>
-    <li><a href="#server-dashboard">Server Dashboard</a></li>
+    <li><a href="#server-dashboard">Server Dashboard</a>
+      <ul>
+        <li><a href="#client-management-and-clientid">Client Management and <code>clientID</code></a></li>
+      </ul>
+    </li>
     <li><a href="#client-management-interface">Client Management Interface</a>
       <ul>
         <li><a href="#dynamic-proxy-management-store">Dynamic Proxy Management (Store)</a></li>
@@ -497,8 +501,7 @@ var _hmt = _hmt || [];
   </header>
 	<p>Currently, frpc and frps have built-in corresponding web interfaces for user convenience.</p>
 <h2 id="server-dashboard">Server Dashboard</h2>
-<p>The server Dashboard allows users to view frp status and proxy statistics through a browser.</p>
-<p><strong>Note: Dashboard has not been optimized for displaying large amounts of proxy data. If you experience slow Dashboard access, please do not enable this feature.</strong></p>
+<p>The server Dashboard provides a web interface (with dark mode support) to inspect frps status, connected and offline clients, proxy lists, and traffic statistics. Since v0.70.0, client and proxy views use server-side pagination, search, and proxy type filtering.</p>
 <p>You need to specify the port used by the dashboard service in frps.toml to enable this feature:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># Default is 127.0.0.1, if you need public network access, change to 0.0.0.0.</span>
 </span></span><span class="line"><span class="cl"><span class="nx">webServer</span><span class="p">.</span><span class="nx">addr</span> <span class="p">=</span> <span class="s2">&#34;0.0.0.0&#34;</span>
@@ -510,6 +513,12 @@ var _hmt = _hmt || [];
 <p>You can also enable HTTPS interface by configuring TLS certificates:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">webServer</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">certFile</span> <span class="p">=</span> <span class="s2">&#34;server.crt&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">webServer</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">keyFile</span> <span class="p">=</span> <span class="s2">&#34;server.key&#34;</span>
+</span></span></code></pre></div><h3 id="client-management-and-clientid">Client Management and <code>clientID</code></h3>
+<p><em>Added in v0.67.0</em></p>
+<p>The server Dashboard includes a Clients view showing online/offline status, connection history, metadata, and each online client&rsquo;s negotiated wire protocol (<code>v1</code> or <code>v2</code>, added in v0.69.0).</p>
+<p>To distinguish multiple <code>frpc</code> deployments cleanly, you can set a unique <code>clientID</code> in <code>frpc.toml</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">clientID</span> <span class="p">=</span> <span class="s2">&#34;edge-node-01&#34;</span>
 </span></span></code></pre></div><h2 id="client-management-interface">Client Management Interface</h2>
 <p>The built-in Admin UI in frpc can help users query and manage client proxy status and configuration through a browser.</p>
 <p>You need to specify the port used by the admin service in frpc.toml to enable this feature:</p>
@@ -536,7 +545,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">remotePort</span> <span class="p">=</span> <span class="mi">7400</span>
 </span></span></code></pre></div>
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

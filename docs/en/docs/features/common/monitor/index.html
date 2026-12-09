@@ -18,31 +18,35 @@
 <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
 
 <title>Monitoring | frp</title>
-<meta name="description" content="Currently, frps server supports two monitoring systems: memory monitoring and Prometheus monitoring.
-Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature is enabled in frps configuration, memory monitoring is enabled by default.
-Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days. Monitoring data can be obtained by sending HTTP requests to the Dashboard address, but this API is not currently standardized and direct use is not recommended.">
+<meta name="description" content="frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.
+Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.
+Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.
+Metrics Server (Recommended) Added in v0.">
 <meta property="og:url" content="/en/docs/features/common/monitor/">
   <meta property="og:site_name" content="frp">
   <meta property="og:title" content="Monitoring">
-  <meta property="og:description" content="Currently, frps server supports two monitoring systems: memory monitoring and Prometheus monitoring.
-Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature is enabled in frps configuration, memory monitoring is enabled by default.
-Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days. Monitoring data can be obtained by sending HTTP requests to the Dashboard address, but this API is not currently standardized and direct use is not recommended.">
+  <meta property="og:description" content="frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.
+Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.
+Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.
+Metrics Server (Recommended) Added in v0.">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="Monitoring">
-  <meta itemprop="description" content="Currently, frps server supports two monitoring systems: memory monitoring and Prometheus monitoring.
-Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature is enabled in frps configuration, memory monitoring is enabled by default.
-Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days. Monitoring data can be obtained by sending HTTP requests to the Dashboard address, but this API is not currently standardized and direct use is not recommended.">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="138">
+  <meta itemprop="description" content="frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.
+Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.
+Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.
+Metrics Server (Recommended) Added in v0.">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="364">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Monitoring">
-  <meta name="twitter:description" content="Currently, frps server supports two monitoring systems: memory monitoring and Prometheus monitoring.
-Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature is enabled in frps configuration, memory monitoring is enabled by default.
-Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days. Monitoring data can be obtained by sending HTTP requests to the Dashboard address, but this API is not currently standardized and direct use is not recommended.">
+  <meta name="twitter:description" content="frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.
+Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.
+Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.
+Metrics Server (Recommended) Added in v0.">
 
 
 
@@ -162,7 +166,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -186,7 +190,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -457,7 +461,8 @@ var _hmt = _hmt || [];
             <div class="td-toc"><nav id="TableOfContents">
   <ul>
     <li><a href="#memory-monitoring">Memory Monitoring</a></li>
-    <li><a href="#prometheus-monitoring">Prometheus Monitoring</a></li>
+    <li><a href="#metrics-server-recommended">Metrics Server (Recommended)</a></li>
+    <li><a href="#legacy-webserver-endpoints-deprecated">Legacy <code>webServer</code> Endpoints (Deprecated)</a></li>
   </ul>
 </nav></div>
 
@@ -487,16 +492,40 @@ var _hmt = _hmt || [];
 	<header class="article-meta">
 		
   </header>
-	<p>Currently, frps server supports two monitoring systems: memory monitoring and Prometheus monitoring.</p>
+	<p>frp provides in-memory monitoring for the frps Dashboard and a dedicated <code>metricsServer</code> listener for health checks, Prometheus metrics, and optional profiling.</p>
 <h2 id="memory-monitoring">Memory Monitoring</h2>
-<p>Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature is enabled in frps configuration, memory monitoring is enabled by default.</p>
-<p>Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days. Monitoring data can be obtained by sending HTTP requests to the Dashboard address, but this API is not currently standardized and direct use is not recommended.</p>
-<h2 id="prometheus-monitoring">Prometheus Monitoring</h2>
-<p>Due to design issues, the query interface provided by Prometheus to the outside world shares the same address as the Dashboard, so to use Prometheus monitoring, you must first enable the Dashboard.</p>
-<p>Enable Dashboard in frps.toml and set <code>enablePrometheus = true</code>, then you can access <code>http://{dashboard_addr}/metrics</code> to get Prometheus monitoring data.</p>
+<p>Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (<code>webServer</code>) is enabled in frps configuration, memory monitoring is enabled by default.</p>
+<p>Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.</p>
+<h2 id="metrics-server-recommended">Metrics Server (Recommended)</h2>
+<p><em>Added in v0.72.0</em></p>
+<p>Both <code>frps</code> and <code>frpc</code> support a separate <code>metricsServer</code> listener for health checks, Prometheus metrics, and optional profiling without enabling or exposing the Dashboard or Admin API. It is disabled by default (<code>metricsServer.port = 0</code>) and binds to <code>127.0.0.1</code> unless configured otherwise.</p>
+<p>Configure a dedicated listener in <code>frps.toml</code> (or <code>frpc.toml</code>):</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">metricsServer</span><span class="p">.</span><span class="nx">addr</span> <span class="p">=</span> <span class="s2">&#34;127.0.0.1&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">metricsServer</span><span class="p">.</span><span class="nx">port</span> <span class="p">=</span> <span class="mi">7501</span>
+</span></span><span class="line"><span class="cl"><span class="nx">metricsServer</span><span class="p">.</span><span class="nx">user</span> <span class="p">=</span> <span class="s2">&#34;monitor&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">metricsServer</span><span class="p">.</span><span class="nx">password</span> <span class="p">=</span> <span class="s2">&#34;change-me&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c"># Optional TLS, independent of webServer:</span>
+</span></span><span class="line"><span class="cl"><span class="c"># metricsServer.tls.certFile = &#34;metrics.crt&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c"># metricsServer.tls.keyFile = &#34;metrics.key&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c"># Profiling is disabled unless explicitly enabled:</span>
+</span></span><span class="line"><span class="cl"><span class="c"># metricsServer.pprofEnable = true</span>
+</span></span></code></pre></div><ul>
+<li><strong><code>/healthz</code></strong>: Returns an empty HTTP 200 response without authentication. It checks that the HTTP server is responding; it does not indicate whether <code>frpc</code> is connected to <code>frps</code> or whether proxies are ready.</li>
+<li><strong><code>/metrics</code></strong>:
+<ul>
+<li>On <code>frps</code>, setting <code>metricsServer.port</code> automatically enables both Go runtime and frps business Prometheus metrics on <code>/metrics</code>, even when <code>webServer</code> is disabled and <code>enablePrometheus</code> is unset.</li>
+<li>On <code>frpc</code>, setting <code>metricsServer.port</code> serves Go runtime metrics on <code>/metrics</code>, with no proxy, traffic, or client data.</li>
+</ul>
+</li>
+<li><strong><code>/debug/pprof/</code></strong>: Disabled by default. Set <code>metricsServer.pprofEnable = true</code> to expose profiling endpoints on this listener (<code>/debug/pprof/cmdline</code> is excluded).</li>
+<li><strong>Authentication and TLS</strong>: Credentials and TLS on <code>metricsServer</code> are independent of <code>webServer</code>. When <code>user</code> and <code>password</code> are configured, both <code>/metrics</code> and profiling endpoints require HTTP Basic Auth, while <code>/healthz</code> remains anonymous.</li>
+</ul>
+<h2 id="legacy-webserver-endpoints-deprecated">Legacy <code>webServer</code> Endpoints (Deprecated)</h2>
+<p>The <code>/healthz</code>, <code>/metrics</code>, and pprof endpoints on <code>webServer</code>—as well as <code>enablePrometheus</code> and <code>webServer.pprofEnable</code>—are deprecated as of v0.72.0. They will remain available until v0.80.0 is released, and may be removed in v0.80.0 or later.</p>
+<p>If you still rely on the legacy frps metrics endpoint, enabling <code>webServer</code> and setting <code>enablePrometheus = true</code> in <code>frps.toml</code> exposes Prometheus metrics at <code>http://{dashboard_addr}/metrics</code>. Migrate health probes, Prometheus scrapes, and profiling to <code>metricsServer</code>; the Dashboard and Admin APIs continue to use <code>webServer</code>.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

@@ -19,46 +19,46 @@
 
 <title>Web 界面 | frp</title>
 <meta name="description" content="目前 frpc 和 frps 分别内置了相应的 Web 界面方便用户使用。
-服务端 Dashboard 服务端 Dashboard 使用户可以通过浏览器查看 frp 的状态以及代理统计信息。
-注：Dashboard 尚未针对大量的 proxy 数据展示做优化，如果出现 Dashboard 访问较慢的情况，请不要启用此功能。
+服务端 Dashboard 服务端 Dashboard 提供了支持深色模式的 Web 界面，可用于查看 frps 状态、在线/离线客户端、代理列表及流量统计。自 v0.70.0 起，客户端与代理视图已支持服务端分页、搜索以及按代理类型筛选。
 需要在 frps.toml 中指定 dashboard 服务使用的端口，即可开启此功能：
 # 默认为 127.0.0.1，如果需要公网访问，需要修改为 0.0.0.0。 webServer.addr = &#34;0.0.0.0&#34; webServer.port = 7500 # dashboard 用户名密码，可选，默认为空 webServer.user = &#34;admin&#34; webServer.password = &#34;admin&#34; 打开浏览器通过 http://[server addr]:7500 访问 Dashboard 界面，输入用户名密码 admin。
 你也可以通过配置 TLS 证书来启用 HTTPS 接口:
-webServer.tls.certFile = &#34;server.crt&#34; webServer.tls.keyFile = &#34;server.key&#34; 客户端管理界面 frpc 内置的 Admin UI 可以帮助用户通过浏览器来查询和管理客户端的 proxy 状态和配置。">
+webServer.tls.certFile = &#34;server.crt&#34; webServer.tls.keyFile = &#34;server.key&#34; 客户端视图与 clientID Added in v0.67.0
+服务端 Dashboard 提供客户端管理视图，展示各个客户端的在线/离线状态、连接历史、元数据以及在线客户端当前协商的传输线协议版本（v1 或 v2，v0.69.0 新增）。">
 <meta property="og:url" content="/zh-cn/docs/features/common/ui/">
   <meta property="og:site_name" content="frp">
   <meta property="og:title" content="Web 界面">
   <meta property="og:description" content="目前 frpc 和 frps 分别内置了相应的 Web 界面方便用户使用。
-服务端 Dashboard 服务端 Dashboard 使用户可以通过浏览器查看 frp 的状态以及代理统计信息。
-注：Dashboard 尚未针对大量的 proxy 数据展示做优化，如果出现 Dashboard 访问较慢的情况，请不要启用此功能。
+服务端 Dashboard 服务端 Dashboard 提供了支持深色模式的 Web 界面，可用于查看 frps 状态、在线/离线客户端、代理列表及流量统计。自 v0.70.0 起，客户端与代理视图已支持服务端分页、搜索以及按代理类型筛选。
 需要在 frps.toml 中指定 dashboard 服务使用的端口，即可开启此功能：
 # 默认为 127.0.0.1，如果需要公网访问，需要修改为 0.0.0.0。 webServer.addr = &#34;0.0.0.0&#34; webServer.port = 7500 # dashboard 用户名密码，可选，默认为空 webServer.user = &#34;admin&#34; webServer.password = &#34;admin&#34; 打开浏览器通过 http://[server addr]:7500 访问 Dashboard 界面，输入用户名密码 admin。
 你也可以通过配置 TLS 证书来启用 HTTPS 接口:
-webServer.tls.certFile = &#34;server.crt&#34; webServer.tls.keyFile = &#34;server.key&#34; 客户端管理界面 frpc 内置的 Admin UI 可以帮助用户通过浏览器来查询和管理客户端的 proxy 状态和配置。">
+webServer.tls.certFile = &#34;server.crt&#34; webServer.tls.keyFile = &#34;server.key&#34; 客户端视图与 clientID Added in v0.67.0
+服务端 Dashboard 提供客户端管理视图，展示各个客户端的在线/离线状态、连接历史、元数据以及在线客户端当前协商的传输线协议版本（v1 或 v2，v0.69.0 新增）。">
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="Web 界面">
   <meta itemprop="description" content="目前 frpc 和 frps 分别内置了相应的 Web 界面方便用户使用。
-服务端 Dashboard 服务端 Dashboard 使用户可以通过浏览器查看 frp 的状态以及代理统计信息。
-注：Dashboard 尚未针对大量的 proxy 数据展示做优化，如果出现 Dashboard 访问较慢的情况，请不要启用此功能。
+服务端 Dashboard 服务端 Dashboard 提供了支持深色模式的 Web 界面，可用于查看 frps 状态、在线/离线客户端、代理列表及流量统计。自 v0.70.0 起，客户端与代理视图已支持服务端分页、搜索以及按代理类型筛选。
 需要在 frps.toml 中指定 dashboard 服务使用的端口，即可开启此功能：
 # 默认为 127.0.0.1，如果需要公网访问，需要修改为 0.0.0.0。 webServer.addr = &#34;0.0.0.0&#34; webServer.port = 7500 # dashboard 用户名密码，可选，默认为空 webServer.user = &#34;admin&#34; webServer.password = &#34;admin&#34; 打开浏览器通过 http://[server addr]:7500 访问 Dashboard 界面，输入用户名密码 admin。
 你也可以通过配置 TLS 证书来启用 HTTPS 接口:
-webServer.tls.certFile = &#34;server.crt&#34; webServer.tls.keyFile = &#34;server.key&#34; 客户端管理界面 frpc 内置的 Admin UI 可以帮助用户通过浏览器来查询和管理客户端的 proxy 状态和配置。">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="151">
+webServer.tls.certFile = &#34;server.crt&#34; webServer.tls.keyFile = &#34;server.key&#34; 客户端视图与 clientID Added in v0.67.0
+服务端 Dashboard 提供客户端管理视图，展示各个客户端的在线/离线状态、连接历史、元数据以及在线客户端当前协商的传输线协议版本（v1 或 v2，v0.69.0 新增）。">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="171">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Web 界面">
   <meta name="twitter:description" content="目前 frpc 和 frps 分别内置了相应的 Web 界面方便用户使用。
-服务端 Dashboard 服务端 Dashboard 使用户可以通过浏览器查看 frp 的状态以及代理统计信息。
-注：Dashboard 尚未针对大量的 proxy 数据展示做优化，如果出现 Dashboard 访问较慢的情况，请不要启用此功能。
+服务端 Dashboard 服务端 Dashboard 提供了支持深色模式的 Web 界面，可用于查看 frps 状态、在线/离线客户端、代理列表及流量统计。自 v0.70.0 起，客户端与代理视图已支持服务端分页、搜索以及按代理类型筛选。
 需要在 frps.toml 中指定 dashboard 服务使用的端口，即可开启此功能：
 # 默认为 127.0.0.1，如果需要公网访问，需要修改为 0.0.0.0。 webServer.addr = &#34;0.0.0.0&#34; webServer.port = 7500 # dashboard 用户名密码，可选，默认为空 webServer.user = &#34;admin&#34; webServer.password = &#34;admin&#34; 打开浏览器通过 http://[server addr]:7500 访问 Dashboard 界面，输入用户名密码 admin。
 你也可以通过配置 TLS 证书来启用 HTTPS 接口:
-webServer.tls.certFile = &#34;server.crt&#34; webServer.tls.keyFile = &#34;server.key&#34; 客户端管理界面 frpc 内置的 Admin UI 可以帮助用户通过浏览器来查询和管理客户端的 proxy 状态和配置。">
+webServer.tls.certFile = &#34;server.crt&#34; webServer.tls.keyFile = &#34;server.key&#34; 客户端视图与 clientID Added in v0.67.0
+服务端 Dashboard 提供客户端管理视图，展示各个客户端的在线/离线状态、连接历史、元数据以及在线客户端当前协商的传输线协议版本（v1 或 v2，v0.69.0 新增）。">
 
 
 
@@ -178,7 +178,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -202,7 +202,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -472,7 +472,11 @@ var _hmt = _hmt || [];
 
             <div class="td-toc"><nav id="TableOfContents">
   <ul>
-    <li><a href="#服务端-dashboard">服务端 Dashboard</a></li>
+    <li><a href="#服务端-dashboard">服务端 Dashboard</a>
+      <ul>
+        <li><a href="#客户端视图与-clientid">客户端视图与 <code>clientID</code></a></li>
+      </ul>
+    </li>
     <li><a href="#客户端管理界面">客户端管理界面</a>
       <ul>
         <li><a href="#动态代理管理-store">动态代理管理 (Store)</a></li>
@@ -509,8 +513,7 @@ var _hmt = _hmt || [];
   </header>
 	<p>目前 frpc 和 frps 分别内置了相应的 Web 界面方便用户使用。</p>
 <h2 id="服务端-dashboard">服务端 Dashboard</h2>
-<p>服务端 Dashboard 使用户可以通过浏览器查看 frp 的状态以及代理统计信息。</p>
-<p><strong>注：Dashboard 尚未针对大量的 proxy 数据展示做优化，如果出现 Dashboard 访问较慢的情况，请不要启用此功能。</strong></p>
+<p>服务端 Dashboard 提供了支持深色模式的 Web 界面，可用于查看 frps 状态、在线/离线客户端、代理列表及流量统计。自 v0.70.0 起，客户端与代理视图已支持服务端分页、搜索以及按代理类型筛选。</p>
 <p>需要在 frps.toml 中指定 dashboard 服务使用的端口，即可开启此功能：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># 默认为 127.0.0.1，如果需要公网访问，需要修改为 0.0.0.0。</span>
 </span></span><span class="line"><span class="cl"><span class="nx">webServer</span><span class="p">.</span><span class="nx">addr</span> <span class="p">=</span> <span class="s2">&#34;0.0.0.0&#34;</span>
@@ -522,6 +525,12 @@ var _hmt = _hmt || [];
 <p>你也可以通过配置 TLS 证书来启用 HTTPS 接口:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">webServer</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">certFile</span> <span class="p">=</span> <span class="s2">&#34;server.crt&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">webServer</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">keyFile</span> <span class="p">=</span> <span class="s2">&#34;server.key&#34;</span>
+</span></span></code></pre></div><h3 id="客户端视图与-clientid">客户端视图与 <code>clientID</code></h3>
+<p><em>Added in v0.67.0</em></p>
+<p>服务端 Dashboard 提供客户端管理视图，展示各个客户端的在线/离线状态、连接历史、元数据以及在线客户端当前协商的传输线协议版本（<code>v1</code> 或 <code>v2</code>，v0.69.0 新增）。</p>
+<p>如需在多个 <code>frpc</code> 实例间清晰区分身份，可在 <code>frpc.toml</code> 中配置唯一的 <code>clientID</code>：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">clientID</span> <span class="p">=</span> <span class="s2">&#34;edge-node-01&#34;</span>
 </span></span></code></pre></div><h2 id="客户端管理界面">客户端管理界面</h2>
 <p>frpc 内置的 Admin UI 可以帮助用户通过浏览器来查询和管理客户端的 proxy 状态和配置。</p>
 <p>需要在 frpc.toml 中指定 admin 服务使用的端口，即可开启此功能：</p>
@@ -548,7 +557,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">remotePort</span> <span class="p">=</span> <span class="mi">7400</span>
 </span></span></code></pre></div>
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

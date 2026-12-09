@@ -32,14 +32,14 @@
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="端口范围映射">
   <meta itemprop="description" content="Added in v0.56.0
 我们可以利用 Go template 的 range 语法结合内置的 parseNumberRangePair 函数来实现端口范围映射。
 下面的示例，应用运行后会创建 8 个代理，名称为 test-6000, test-6001 ... test-6007，分别将远端的端口映射到本地。
 {{- range $_, $v := parseNumberRangePair &#34;6000-6006,6007&#34; &#34;6000-6006,6007&#34; }} [[proxies]] name = &#34;tcp-{{ $v.First }}&#34; type = &#34;tcp&#34; localPort = {{ $v.First }} remotePort = {{ $v.Second }} {{- end }} ">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
   <meta itemprop="wordCount" content="49">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="端口范围映射">
@@ -166,7 +166,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -190,7 +190,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -498,7 +498,7 @@ remotePort = {{ $v.Second }}
 {{- end }}
 </code></pre>
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

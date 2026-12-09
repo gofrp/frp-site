@@ -34,7 +34,7 @@ Specify in each proxy’s configuration using the following parameters:
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="Communication Security and Optimization">
   <meta itemprop="description" content="Encryption and Compression Note: When TLS is enabled between frpc and frps, traffic will be globally encrypted, and encryption on individual proxies is no longer needed. This is enabled by default in newer versions.
@@ -42,8 +42,8 @@ Each proxy can choose whether to enable encryption and compression features.
 The encryption algorithm uses aes-128-cfb, and the compression algorithm uses snappy.
 Specify in each proxy’s configuration using the following parameters:
 [[proxies]] name = &#34;ssh&#34; type = &#34;tcp&#34; localPort = 22 remotePort = 6000 transport.">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="600">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="826">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Communication Security and Optimization">
   <meta name="twitter:description" content="Encryption and Compression Note: When TLS is enabled between frpc and frps, traffic will be globally encrypted, and encryption on individual proxies is no longer needed. This is enabled by default in newer versions.
@@ -170,7 +170,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -194,7 +194,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -469,6 +469,7 @@ var _hmt = _hmt || [];
     <li><a href="#connection-pool">Connection Pool</a></li>
     <li><a href="#kcp-protocol-support">KCP Protocol Support</a></li>
     <li><a href="#quic-protocol-support">QUIC Protocol Support</a></li>
+    <li><a href="#wire-protocol-v1--v2">Wire Protocol (v1 / v2)</a></li>
   </ul>
 </nav></div>
 
@@ -575,9 +576,22 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">protocol</span> <span class="p">=</span> <span class="s2">&#34;quic&#34;</span>
 </span></span></code></pre></div></li>
 </ol>
+<h2 id="wire-protocol-v1--v2">Wire Protocol (v1 / v2)</h2>
+<p><em>Added in v0.69.0</em></p>
+<p>frp supports selecting the internal wire protocol used between <code>frpc</code> and <code>frps</code> via <code>transport.wireProtocol</code> in <code>frpc.toml</code>. Valid values are <code>&quot;v1&quot;</code> and <code>&quot;v2&quot;</code>, and the default remains <code>&quot;v1&quot;</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverAddr</span> <span class="p">=</span> <span class="s2">&#34;x.x.x.x&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverPort</span> <span class="p">=</span> <span class="mi">7000</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">wireProtocol</span> <span class="p">=</span> <span class="s2">&#34;v2&#34;</span>
+</span></span></code></pre></div><ul>
+<li><strong>Requirements</strong>: Both <code>frpc</code> and <code>frps</code> must be upgraded to versions that support <code>v2</code> before enabling <code>transport.wireProtocol = &quot;v2&quot;</code>; a <code>v2</code>-enabled <code>frpc</code> cannot connect to an older <code>frps</code>. Online clients report their negotiated protocol (<code>v1</code> or <code>v2</code>) in the <code>frps</code> Dashboard and <code>/api/clients</code> API.</li>
+<li><strong>AEAD control-channel encryption</strong>: When <code>v2</code> is enabled, the control channel negotiates AEAD encryption after the login handshake (<code>xchacha20-poly1305</code> and <code>aes-256-gcm</code>). <code>frpc</code> advertises its preferred order based on local AES-GCM hardware support, and <code>frps</code> selects the first supported algorithm.</li>
+<li><strong>UDP, SUDP, and XTCP</strong>: Starting from v0.69.1, <code>v2</code> also applies to UDP/SUDP payloads and XTCP <code>NatHoleSid</code> messages (when enabling <code>v2</code> for SUDP, upgrade both the proxy and visitor <code>frpc</code> instances first, or keep them on <code>v1</code>). Starting from v0.71.0, <code>frpc</code> and <code>frps</code> negotiate a compact binary codec for UDP and SUDP payloads under <code>v2</code>, falling back to JSON when the peer does not support it (<code>v1</code> stays JSON).</li>
+<li><strong>Deprecation plan</strong>: <code>v1</code> will be deprecated once <code>v2</code> becomes the default in a future release. It will remain supported until v0.78.0 is released, and may be removed in v0.78.0 or later.</li>
+</ul>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

@@ -30,8 +30,8 @@
 
   <meta itemprop="name" content="概览">
   <meta itemprop="description" content="一些概述，便于您快速的了解 frp。">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="42">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="64">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="概览">
   <meta name="twitter:description" content="一些概述，便于您快速的了解 frp。">
@@ -154,7 +154,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -178,7 +178,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -450,6 +450,7 @@ var _hmt = _hmt || [];
   <ul>
     <li><a href="#frp-是什么">frp 是什么？</a></li>
     <li><a href="#为什么选择-frp">为什么选择 frp？</a></li>
+    <li><a href="#版本兼容策略">版本兼容策略</a></li>
     <li><a href="#下一步">下一步？</a></li>
   </ul>
 </nav></div>
@@ -490,6 +491,9 @@ var _hmt = _hmt || [];
 <li>服务端插件系统：高度可扩展的服务端插件系统，便于根据自身需求进行功能扩展。</li>
 <li>用户友好的 UI 页面：提供服务端和客户端的用户界面，使配置和监控变得更加方便。</li>
 </ul>
+<h2 id="版本兼容策略">版本兼容策略</h2>
+<p>从 v0.69.0 起，每个次版本（minor release）都会维护兼容至新发布 9 个次版本为止。例如，v0.69.0 会支持到 v0.78.0 发布之前（在该窗口内，frpc v0.69.0 保证与 v0.61.0 至 v0.77.0 的 frps 互通，反之亦然）。同一个次版本下的补丁版本（patch release）始终互相兼容。超出支持窗口的版本仍可能尽力兼容，但不再提供保证。</p>
+<p>在跨版本混合部署升级时，请先升级 <code>frps</code>，再升级 <code>frpc</code>。</p>
 <h2 id="下一步">下一步？</h2>
 <ul>
 <li><a href="/zh-cn/docs/setup/">安装</a>：了解如何安装 frp。</li>
@@ -501,7 +505,7 @@ var _hmt = _hmt || [];
     
     </div>
 <div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 </div>
 

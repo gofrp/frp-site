@@ -30,8 +30,8 @@
 
   <meta itemprop="name" content="Overview">
   <meta itemprop="description" content="Some overview to help you quickly understand frp.">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="221">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="304">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Overview">
   <meta name="twitter:description" content="Some overview to help you quickly understand frp.">
@@ -154,7 +154,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -178,7 +178,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -450,6 +450,7 @@ var _hmt = _hmt || [];
   <ul>
     <li><a href="#what-is-frp">What is frp?</a></li>
     <li><a href="#why-choose-frp">Why choose frp?</a></li>
+    <li><a href="#version-compatibility-policy">Version Compatibility Policy</a></li>
     <li><a href="#whats-next">What&rsquo;s next?</a></li>
   </ul>
 </nav></div>
@@ -490,6 +491,9 @@ var _hmt = _hmt || [];
 <li>Server plugin system: Highly extensible server plugin system, convenient for feature expansion according to your own needs.</li>
 <li>User-friendly UI pages: Provides user interfaces for both server and client, making configuration and monitoring more convenient.</li>
 </ul>
+<h2 id="version-compatibility-policy">Version Compatibility Policy</h2>
+<p>Starting from v0.69.0, each minor release is supported until nine newer minor releases are published. For example, v0.69.0 is supported until v0.78.0 is released (within that window, frpc v0.69.0 is guaranteed to work with frps from v0.61.0 to v0.77.0, and vice versa). Patch releases within the same minor version are always compatible. Versions outside the support window may continue to work on a best-effort basis, but compatibility is no longer guaranteed.</p>
+<p>For mixed-version deployments, upgrade <code>frps</code> first, then upgrade <code>frpc</code>.</p>
 <h2 id="whats-next">What&rsquo;s next?</h2>
 <ul>
 <li><a href="/en/docs/setup/">Setup</a>: Learn how to install frp.</li>
@@ -501,7 +505,7 @@ var _hmt = _hmt || [];
     
     </div>
 <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 </div>
 

@@ -30,13 +30,13 @@ websocket 与 wss 的区别 两种协议都会通过固定的 HTTP 升级路径 
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="WebSocket 与 WSS 传输">
   <meta itemprop="description" content="frp 支持将 frpc 与 frps 之间的底层通信封装在 WebSocket（websocket）或 WebSocket Secure（wss）协议中。这在中间网络或防火墙仅放行 HTTP/HTTPS 流量，或者需要将 frps 隐藏在反向代理、CDN 的 443 端口之后时非常实用。
 websocket 与 wss 的区别 两种协议都会通过固定的 HTTP 升级路径 /~!frp 将 frp 隧道流量封装在 WebSocket 二进制帧中，但两者的 TLS 处理层级不同：
 协议 外层连接方式 直连 frps bindPort 典型适用场景 websocket 明文 HTTP WebSocket 升级（ws://） 支持 直接连接 frps 的 bindPort（或经由普通 HTTP 反代转发）。当 transport.tls.enable = true（默认开启）时，frp 会在 WebSocket 隧道内部建立自身的 TLS 加密层。 wss 先建立标准外层 TLS，再发起 WebSocket 升级（wss://） 不支持 经由终止 TLS 的反向代理（如 Nginx、Caddy）或 CDN 接入。frps 不会在 bindPort 上解开 wss 的外层 TLS。 在 frpc 端，当配置 transport.">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
   <meta itemprop="wordCount" content="617">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="WebSocket 与 WSS 传输">
@@ -162,7 +162,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -186,7 +186,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -635,7 +635,7 @@ var _hmt = _hmt || [];
 </ul>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

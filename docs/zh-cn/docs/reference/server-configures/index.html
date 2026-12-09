@@ -27,12 +27,12 @@
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="服务端配置">
   <meta itemprop="description" content="frp 服务端详细配置说明。">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="330">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="349">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="服务端配置">
   <meta name="twitter:description" content="frp 服务端详细配置说明。">
@@ -155,7 +155,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -179,7 +179,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -589,9 +589,15 @@ var _hmt = _hmt || [];
 <td style="text-align:left">No</td>
 </tr>
 <tr>
+<td style="text-align:left">metricsServer</td>
+<td style="text-align:left"><a href="../common#metricsserverconfig">MetricsServerConfig</a></td>
+<td style="text-align:left">独立监控监听配置，用于提供 <code>/healthz</code>、Prometheus <code>/metrics</code>（运行时与业务指标）及可选 pprof（v0.72.0 新增）。</td>
+<td style="text-align:left">No</td>
+</tr>
+<tr>
 <td style="text-align:left">enablePrometheus</td>
 <td style="text-align:left">bool</td>
-<td style="text-align:left">是否提供 Prometheus 监控接口，需要同时启用了 webServer 后才会生效。</td>
+<td style="text-align:left">是否在 <code>webServer</code> 上提供 Prometheus 监控接口（<code>/metrics</code>）。自 v0.72.0 起已废弃（可能在 v0.80.0 及之后移除），请改用 <code>metricsServer.port</code>。</td>
 <td style="text-align:left">No</td>
 </tr>
 <tr>
@@ -742,6 +748,12 @@ var _hmt = _hmt || [];
 </thead>
 <tbody>
 <tr>
+<td style="text-align:left">tcpMux</td>
+<td style="text-align:left">bool</td>
+<td style="text-align:left">是否启用 TCP 多路复用，默认启用（<code>true</code>），需与客户端保持一致。</td>
+<td style="text-align:left">No</td>
+</tr>
+<tr>
 <td style="text-align:left">tcpMuxKeepaliveInterval</td>
 <td style="text-align:left">int</td>
 <td style="text-align:left">tcp mux 的心跳检查间隔时间，单位秒。</td>
@@ -886,7 +898,7 @@ var _hmt = _hmt || [];
 </table>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

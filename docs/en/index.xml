@@ -152,7 +152,7 @@
       <link>/en/docs/features/common/monitor/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>/en/docs/features/common/monitor/</guid>
-      <description>Currently, frps server supports two monitoring systems: memory monitoring and Prometheus monitoring.&#xA;Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature is enabled in frps configuration, memory monitoring is enabled by default.&#xA;Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days. Monitoring data can be obtained by sending HTTP requests to the Dashboard address, but this API is not currently standardized and direct use is not recommended.</description>
+      <description>frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.&#xA;Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.&#xA;Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.&#xA;Metrics Server (Recommended) Added in v0.</description>
     </item>
     <item>
       <title>Forward Unix Domain Socket</title>
@@ -194,7 +194,7 @@
       <link>/en/docs/features/common/ui/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>/en/docs/features/common/ui/</guid>
-      <description>Currently, frpc and frps have built-in corresponding web interfaces for user convenience.&#xA;Server Dashboard The server Dashboard allows users to view frp status and proxy statistics through a browser.&#xA;Note: Dashboard has not been optimized for displaying large amounts of proxy data. If you experience slow Dashboard access, please do not enable this feature.&#xA;You need to specify the port used by the dashboard service in frps.toml to enable this feature:</description>
+      <description>Currently, frpc and frps have built-in corresponding web interfaces for user convenience.&#xA;Server Dashboard The server Dashboard provides a web interface (with dark mode support) to inspect frps status, connected and offline clients, proxy lists, and traffic statistics. Since v0.70.0, client and proxy views use server-side pagination, search, and proxy type filtering.&#xA;You need to specify the port used by the dashboard service in frps.toml to enable this feature:&#xA;# Default is 127.</description>
     </item>
     <item>
       <title>Point-to-Point Intranet Penetration</title>

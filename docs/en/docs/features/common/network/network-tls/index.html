@@ -28,13 +28,13 @@ When transport.tls.force = true in frps.toml, it means the server only accepts T
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="Custom TLS Protocol Encryption">
   <meta itemprop="description" content="transport.useEncryption and STCP functions can effectively prevent traffic content from being stolen during communication, but cannot determine whether the other party’s identity is legitimate, posing a risk of man-in-the-middle attacks. For this reason, frp supports traffic encryption between frpc and frps through TLS protocol, and supports client or server unidirectional verification, bidirectional verification, and other functions.
 When transport.tls.force = true in frps.toml, it means the server only accepts TLS connection clients, which is also a prerequisite for frps to verify frpc identity.">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="690">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="832">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Custom TLS Protocol Encryption">
   <meta name="twitter:description" content="transport.useEncryption and STCP functions can effectively prevent traffic content from being stolen during communication, but cannot determine whether the other party’s identity is legitimate, posing a risk of man-in-the-middle attacks. For this reason, frp supports traffic encryption between frpc and frps through TLS protocol, and supports client or server unidirectional verification, bidirectional verification, and other functions.
@@ -158,7 +158,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -182,7 +182,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -453,7 +453,11 @@ var _hmt = _hmt || [];
             <div class="td-toc"><nav id="TableOfContents">
   <ul>
     <li><a href="#tls-default-enable-method">TLS Default Enable Method</a></li>
-    <li><a href="#frpc-unidirectional-verification-of-frps-identity">frpc Unidirectional Verification of frps Identity</a></li>
+    <li><a href="#frpc-unidirectional-verification-of-frps-identity">frpc Unidirectional Verification of frps Identity</a>
+      <ul>
+        <li><a href="#verifying-with-system-cas-usesystemca">Verifying with System CAs (<code>useSystemCa</code>)</a></li>
+      </ul>
+    </li>
     <li><a href="#frps-unidirectional-verification-of-frpc-identity">frps Unidirectional Verification of frpc Identity</a></li>
     <li><a href="#bidirectional-verification">Bidirectional Verification</a></li>
     <li><a href="#openssl-certificate-generation-example">OpenSSL Certificate Generation Example</a></li>
@@ -494,7 +498,7 @@ var _hmt = _hmt || [];
 <h2 id="tls-default-enable-method">TLS Default Enable Method</h2>
 <p>Starting from v0.50.0, the default value of <code>transport.tls.enable</code> will be true, enabling TLS protocol encryption by default.</p>
 <p>If the frps side has no certificate configured, it will use a randomly generated certificate to encrypt traffic.</p>
-<p>By default, frpc enables TLS encryption function but does not verify frps&rsquo;s certificate.</p>
+<p>By default, when neither <code>transport.tls.trustedCaFile</code> nor <code>transport.tls.useSystemCa</code> is set, frpc enables TLS encryption but does not verify frps&rsquo;s certificate.</p>
 <h2 id="frpc-unidirectional-verification-of-frps-identity">frpc Unidirectional Verification of frps Identity</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">trustedCaFile</span> <span class="p">=</span> <span class="s2">&#34;/to/ca/path/ca.crt&#34;</span>
@@ -504,6 +508,16 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">keyFile</span> <span class="p">=</span> <span class="s2">&#34;/to/key/path/server.key&#34;</span>
 </span></span></code></pre></div><p>frpc needs to additionally load the ca certificate, and frps needs to additionally specify TLS configuration. frpc unidirectionally verifies frps&rsquo;s identity through the ca certificate. This requires that frps&rsquo;s <code>server.crt</code> is legitimate for frpc&rsquo;s ca.</p>
 <p>Legitimate: If the certificate is issued by ca, or the certificate is in ca&rsquo;s trust chain, then it is considered: the certificate is legitimate for ca.</p>
+<h3 id="verifying-with-system-cas-usesystemca">Verifying with System CAs (<code>useSystemCa</code>)</h3>
+<p><em>Added in v0.72.0</em></p>
+<p>If the server certificate is signed by a public CA (or a CA already installed in the host&rsquo;s trust store), set <code>transport.tls.useSystemCa = true</code> in <code>frpc.toml</code> to verify it using the operating system&rsquo;s root CAs:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">useSystemCa</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span></code></pre></div><ul>
+<li>If <code>transport.tls.trustedCaFile</code> is also set alongside <code>useSystemCa = true</code>, its CA certificates are added to the system CA pool so both are trusted. Setting only <code>trustedCaFile</code> trusts only the CAs in that file.</li>
+<li>CA loading or certificate verification failures cause the connection to fail without falling back to another trust source or skipping verification.</li>
+<li><code>useSystemCa</code> is supported only in <code>frpc</code>&rsquo;s <code>transport.tls</code>, and requires <code>transport.tls.enable = true</code> unless <code>transport.protocol = &quot;wss&quot;</code>. Setting <code>useSystemCa = true</code> in <code>frps</code>&rsquo;s <code>transport.tls</code> or in either process&rsquo;s <code>webServer.tls</code> or <code>metricsServer.tls</code> is a configuration error.</li>
+</ul>
 <h2 id="frps-unidirectional-verification-of-frpc-identity">frps Unidirectional Verification of frpc Identity</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">certFile</span> <span class="p">=</span> <span class="s2">&#34;/to/cert/path/client.crt&#34;</span>
@@ -585,7 +599,7 @@ openssl x509 -req -days 365 -sha256 \
 </code></pre><p>In this example, both server.crt and client.crt are issued by the default ca, so they are legitimate for the default ca.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

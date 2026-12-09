@@ -27,12 +27,12 @@
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="通用配置">
   <meta itemprop="description" content="通用配置结构。">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="256">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="323">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="通用配置">
   <meta name="twitter:description" content="通用配置结构。">
@@ -155,7 +155,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -179,7 +179,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -453,6 +453,7 @@ var _hmt = _hmt || [];
       <ul>
         <li><a href="#logconfig">LogConfig</a></li>
         <li><a href="#webserverconfig">WebServerConfig</a></li>
+        <li><a href="#metricsserverconfig">MetricsServerConfig</a></li>
         <li><a href="#tlsconfig">TLSConfig</a></li>
         <li><a href="#quicoptions">QUICOptions</a></li>
         <li><a href="#portsrange">PortsRange</a></li>
@@ -573,13 +574,62 @@ var _hmt = _hmt || [];
 <tr>
 <td style="text-align:left">pprofEnable</td>
 <td style="text-align:left">bool</td>
-<td style="text-align:left">启动 Go HTTP pprof，用于应用调试。</td>
+<td style="text-align:left">启动 Go HTTP pprof，用于应用调试。自 v0.72.0 起已废弃（可能在 v0.80.0 及之后移除），请改用 <code>metricsServer.pprofEnable</code>。</td>
 <td style="text-align:left">No</td>
 </tr>
 <tr>
 <td style="text-align:left">tls</td>
 <td style="text-align:left"><a href="/zh-cn/docs/reference/common/#tlsconfig">TLSConfig</a></td>
 <td style="text-align:left">Dashboard 启用 HTTPS 的 TLS 相关配置。</td>
+<td style="text-align:left">No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="metricsserverconfig">MetricsServerConfig</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Type</th>
+<th style="text-align:left">Description</th>
+<th style="text-align:left">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">addr</td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">metricsServer 监听地址，默认为 127.0.0.1。</td>
+<td style="text-align:left">No</td>
+</tr>
+<tr>
+<td style="text-align:left">port</td>
+<td style="text-align:left">int</td>
+<td style="text-align:left">metricsServer 监听端口，设为 0 表示关闭（默认）。</td>
+<td style="text-align:left">No</td>
+</tr>
+<tr>
+<td style="text-align:left">user</td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">HTTP BasicAuth 用户名，用于保护 <code>/metrics</code> 与 pprof 端点；<code>/healthz</code> 保持匿名访问。</td>
+<td style="text-align:left">No</td>
+</tr>
+<tr>
+<td style="text-align:left">password</td>
+<td style="text-align:left">string</td>
+<td style="text-align:left">HTTP BasicAuth 密码。</td>
+<td style="text-align:left">No</td>
+</tr>
+<tr>
+<td style="text-align:left">pprofEnable</td>
+<td style="text-align:left">bool</td>
+<td style="text-align:left">显式启用该端口上的 Go HTTP pprof（不包含 <code>/debug/pprof/cmdline</code>）。</td>
+<td style="text-align:left">No</td>
+</tr>
+<tr>
+<td style="text-align:left">tls</td>
+<td style="text-align:left"><a href="/zh-cn/docs/reference/common/#tlsconfig">TLSConfig</a></td>
+<td style="text-align:left">metricsServer 可选 TLS 配置，独立于 <code>webServer</code>。</td>
 <td style="text-align:left">No</td>
 </tr>
 </tbody>
@@ -611,6 +661,12 @@ var _hmt = _hmt || [];
 <td style="text-align:left">trustedCaFile</td>
 <td style="text-align:left">string</td>
 <td style="text-align:left">CA 证书文件路径。</td>
+<td style="text-align:left">No</td>
+</tr>
+<tr>
+<td style="text-align:left">useSystemCa</td>
+<td style="text-align:left">bool</td>
+<td style="text-align:left">使用系统根证书校验服务端证书（v0.72.0 新增）。若同时配置 <code>trustedCaFile</code>，会叠加到系统 CA 池中。仅支持用于 frpc 的 <code>transport.tls</code>。</td>
 <td style="text-align:left">No</td>
 </tr>
 <tr>
@@ -854,7 +910,7 @@ var _hmt = _hmt || [];
 </table>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

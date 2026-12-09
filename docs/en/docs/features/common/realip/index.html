@@ -32,15 +32,15 @@ After the Proxy Protocol feature is enabled, frpc will first send a section of P
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="Get Real User IP">
   <meta itemprop="description" content="HTTP X-Forwarded-For Currently, only http type proxies or proxies with https2http or https2https plugins enabled support this feature.
 You can get the real user IP through the X-Forwarded-For in HTTP request headers, which is enabled by default.
 Proxy Protocol frp supports passing the real IP of requests proxied through frp via the Proxy Protocol protocol.
 After the Proxy Protocol feature is enabled, frpc will first send a section of Proxy Protocol protocol content to the local service after establishing a connection with the local service.">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="334">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="356">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Get Real User IP">
   <meta name="twitter:description" content="HTTP X-Forwarded-For Currently, only http type proxies or proxies with https2http or https2https plugins enabled support this feature.
@@ -166,7 +166,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -190,7 +190,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -503,6 +503,7 @@ var _hmt = _hmt || [];
 <p>frp supports passing the real IP of requests proxied through frp via the <code>Proxy Protocol</code> protocol.</p>
 <p>After the <code>Proxy Protocol</code> feature is enabled, frpc will first send a section of <code>Proxy Protocol</code> protocol content to the local service after establishing a connection with the local service. The local service can obtain the real IP of the accessing user by parsing this content. So not only HTTP services, but any TCP service that supports this protocol can obtain the user&rsquo;s real IP address.</p>
 <p>UDP proxy types also support Proxy Protocol functionality, which can preserve the real client IP address.</p>
+<p>Starting from v0.70.0, the <code>tls2raw</code> client plugin also writes the Proxy Protocol header to the local raw connection when <code>transport.proxyProtocolVersion</code> is enabled.</p>
 <p>Note that if you want to enable this feature in proxy configuration, the local service needs to support the <code>Proxy Protocol</code> protocol. Currently, nginx and haproxy both support this protocol well.</p>
 <h3 id="tcphttps-proxy-example">TCP/HTTPS Proxy Example</h3>
 <p>Here&rsquo;s an example using <code>HTTPS</code> type:</p>
@@ -532,7 +533,7 @@ var _hmt = _hmt || [];
 </span></span></code></pre></div><p>After enabling, frps and frpc will write source IP information into the Proxy Protocol header. Backend UDP services or logging systems can accurately identify the visitor&rsquo;s real IP address, which is particularly useful for security auditing and access control.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

@@ -18,39 +18,47 @@
 <link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
 
 <title>监控 | frp</title>
-<meta name="description" content="目前，frps 服务端支持两种监控系统：内存监控和 Prometheus 监控。
-内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard 功能后，内存监控默认启用。
-请注意，内存中的监控数据在每次重启进程后会被清空，或者保留 7 天。监控数据可以通过 Dashboard 的地址发送 HTTP 请求获取，但目前此 API 尚不规范，不建议直接使用。
-Prometheus 监控 由于设计问题，Prometheus 对外提供的查询接口与 Dashboard 的地址重用，因此要使用 Prometheus 监控，必须首先启用 Dashboard。
-在 frps.toml 中启用 Dashboard 并设置 enablePrometheus = true，然后你可以通过访问 http://{dashboard_addr}/metrics 来获取 Prometheus 的监控数据。">
+<meta name="description" content="frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 metricsServer。
+内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（webServer）后，内存监控默认启用。
+请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。
+独立监控端口 metricsServer（推荐） Added in v0.72.0
+frps 和 frpc 均支持通过独立的 metricsServer 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（metricsServer.port = 0），未指定地址时仅监听 127.0.0.1。
+在 frps.toml（或 frpc.toml）中配置如下：
+metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.tls.certFile = &#34;metrics.crt&#34; # metricsServer.tls.keyFile = &#34;metrics.key&#34; # pprof 默认关闭，需显式开启： # metricsServer.pprofEnable = true /healthz：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 frpc 已连上 frps 或代理已就绪。 /metrics： 在 frps 上，只要配置了 metricsServer.">
 <meta property="og:url" content="/zh-cn/docs/features/common/monitor/">
   <meta property="og:site_name" content="frp">
   <meta property="og:title" content="监控">
-  <meta property="og:description" content="目前，frps 服务端支持两种监控系统：内存监控和 Prometheus 监控。
-内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard 功能后，内存监控默认启用。
-请注意，内存中的监控数据在每次重启进程后会被清空，或者保留 7 天。监控数据可以通过 Dashboard 的地址发送 HTTP 请求获取，但目前此 API 尚不规范，不建议直接使用。
-Prometheus 监控 由于设计问题，Prometheus 对外提供的查询接口与 Dashboard 的地址重用，因此要使用 Prometheus 监控，必须首先启用 Dashboard。
-在 frps.toml 中启用 Dashboard 并设置 enablePrometheus = true，然后你可以通过访问 http://{dashboard_addr}/metrics 来获取 Prometheus 的监控数据。">
+  <meta property="og:description" content="frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 metricsServer。
+内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（webServer）后，内存监控默认启用。
+请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。
+独立监控端口 metricsServer（推荐） Added in v0.72.0
+frps 和 frpc 均支持通过独立的 metricsServer 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（metricsServer.port = 0），未指定地址时仅监听 127.0.0.1。
+在 frps.toml（或 frpc.toml）中配置如下：
+metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.tls.certFile = &#34;metrics.crt&#34; # metricsServer.tls.keyFile = &#34;metrics.key&#34; # pprof 默认关闭，需显式开启： # metricsServer.pprofEnable = true /healthz：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 frpc 已连上 frps 或代理已就绪。 /metrics： 在 frps 上，只要配置了 metricsServer.">
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="监控">
-  <meta itemprop="description" content="目前，frps 服务端支持两种监控系统：内存监控和 Prometheus 监控。
-内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard 功能后，内存监控默认启用。
-请注意，内存中的监控数据在每次重启进程后会被清空，或者保留 7 天。监控数据可以通过 Dashboard 的地址发送 HTTP 请求获取，但目前此 API 尚不规范，不建议直接使用。
-Prometheus 监控 由于设计问题，Prometheus 对外提供的查询接口与 Dashboard 的地址重用，因此要使用 Prometheus 监控，必须首先启用 Dashboard。
-在 frps.toml 中启用 Dashboard 并设置 enablePrometheus = true，然后你可以通过访问 http://{dashboard_addr}/metrics 来获取 Prometheus 的监控数据。">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="42">
+  <meta itemprop="description" content="frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 metricsServer。
+内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（webServer）后，内存监控默认启用。
+请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。
+独立监控端口 metricsServer（推荐） Added in v0.72.0
+frps 和 frpc 均支持通过独立的 metricsServer 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（metricsServer.port = 0），未指定地址时仅监听 127.0.0.1。
+在 frps.toml（或 frpc.toml）中配置如下：
+metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.tls.certFile = &#34;metrics.crt&#34; # metricsServer.tls.keyFile = &#34;metrics.key&#34; # pprof 默认关闭，需显式开启： # metricsServer.pprofEnable = true /healthz：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 frpc 已连上 frps 或代理已就绪。 /metrics： 在 frps 上，只要配置了 metricsServer.">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="158">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="监控">
-  <meta name="twitter:description" content="目前，frps 服务端支持两种监控系统：内存监控和 Prometheus 监控。
-内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard 功能后，内存监控默认启用。
-请注意，内存中的监控数据在每次重启进程后会被清空，或者保留 7 天。监控数据可以通过 Dashboard 的地址发送 HTTP 请求获取，但目前此 API 尚不规范，不建议直接使用。
-Prometheus 监控 由于设计问题，Prometheus 对外提供的查询接口与 Dashboard 的地址重用，因此要使用 Prometheus 监控，必须首先启用 Dashboard。
-在 frps.toml 中启用 Dashboard 并设置 enablePrometheus = true，然后你可以通过访问 http://{dashboard_addr}/metrics 来获取 Prometheus 的监控数据。">
+  <meta name="twitter:description" content="frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 metricsServer。
+内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（webServer）后，内存监控默认启用。
+请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。
+独立监控端口 metricsServer（推荐） Added in v0.72.0
+frps 和 frpc 均支持通过独立的 metricsServer 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（metricsServer.port = 0），未指定地址时仅监听 127.0.0.1。
+在 frps.toml（或 frpc.toml）中配置如下：
+metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.tls.certFile = &#34;metrics.crt&#34; # metricsServer.tls.keyFile = &#34;metrics.key&#34; # pprof 默认关闭，需显式开启： # metricsServer.pprofEnable = true /healthz：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 frpc 已连上 frps 或代理已就绪。 /metrics： 在 frps 上，只要配置了 metricsServer.">
 
 
 
@@ -170,7 +178,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -194,7 +202,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -465,7 +473,8 @@ var _hmt = _hmt || [];
             <div class="td-toc"><nav id="TableOfContents">
   <ul>
     <li><a href="#内存监控">内存监控</a></li>
-    <li><a href="#prometheus-监控">Prometheus 监控</a></li>
+    <li><a href="#独立监控端口-metricsserver推荐">独立监控端口 <code>metricsServer</code>（推荐）</a></li>
+    <li><a href="#旧版-webserver-监控端点已废弃">旧版 <code>webServer</code> 监控端点（已废弃）</a></li>
   </ul>
 </nav></div>
 
@@ -495,16 +504,40 @@ var _hmt = _hmt || [];
 	<header class="article-meta">
 		
   </header>
-	<p>目前，frps 服务端支持两种监控系统：内存监控和 Prometheus 监控。</p>
+	<p>frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 <code>metricsServer</code>。</p>
 <h2 id="内存监控">内存监控</h2>
-<p>内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard 功能后，内存监控默认启用。</p>
-<p>请注意，内存中的监控数据在每次重启进程后会被清空，或者保留 7 天。监控数据可以通过 Dashboard 的地址发送 HTTP 请求获取，但目前此 API 尚不规范，不建议直接使用。</p>
-<h2 id="prometheus-监控">Prometheus 监控</h2>
-<p>由于设计问题，Prometheus 对外提供的查询接口与 Dashboard 的地址重用，因此要使用 Prometheus 监控，必须首先启用 Dashboard。</p>
-<p>在 frps.toml 中启用 Dashboard 并设置 <code>enablePrometheus = true</code>，然后你可以通过访问 <code>http://{dashboard_addr}/metrics</code> 来获取 Prometheus 的监控数据。</p>
+<p>内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（<code>webServer</code>）后，内存监控默认启用。</p>
+<p>请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。</p>
+<h2 id="独立监控端口-metricsserver推荐">独立监控端口 <code>metricsServer</code>（推荐）</h2>
+<p><em>Added in v0.72.0</em></p>
+<p><code>frps</code> 和 <code>frpc</code> 均支持通过独立的 <code>metricsServer</code> 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（<code>metricsServer.port = 0</code>），未指定地址时仅监听 <code>127.0.0.1</code>。</p>
+<p>在 <code>frps.toml</code>（或 <code>frpc.toml</code>）中配置如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">metricsServer</span><span class="p">.</span><span class="nx">addr</span> <span class="p">=</span> <span class="s2">&#34;127.0.0.1&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">metricsServer</span><span class="p">.</span><span class="nx">port</span> <span class="p">=</span> <span class="mi">7501</span>
+</span></span><span class="line"><span class="cl"><span class="nx">metricsServer</span><span class="p">.</span><span class="nx">user</span> <span class="p">=</span> <span class="s2">&#34;monitor&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">metricsServer</span><span class="p">.</span><span class="nx">password</span> <span class="p">=</span> <span class="s2">&#34;change-me&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c"># 可选 TLS，与 webServer 相互独立：</span>
+</span></span><span class="line"><span class="cl"><span class="c"># metricsServer.tls.certFile = &#34;metrics.crt&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c"># metricsServer.tls.keyFile = &#34;metrics.key&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c"># pprof 默认关闭，需显式开启：</span>
+</span></span><span class="line"><span class="cl"><span class="c"># metricsServer.pprofEnable = true</span>
+</span></span></code></pre></div><ul>
+<li><strong><code>/healthz</code></strong>：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 <code>frpc</code> 已连上 <code>frps</code> 或代理已就绪。</li>
+<li><strong><code>/metrics</code></strong>：
+<ul>
+<li>在 <code>frps</code> 上，只要配置了 <code>metricsServer.port</code>，就会自动开启运行时与业务 Prometheus 指标，无需启用 <code>webServer</code> 或设置 <code>enablePrometheus</code>。</li>
+<li>在 <code>frpc</code> 上，配置 <code>metricsServer.port</code> 后会在 <code>/metrics</code> 仅暴露 Go 运行时指标，不包含代理、流量或客户端业务数据。</li>
+</ul>
+</li>
+<li><strong><code>/debug/pprof/</code></strong>：默认关闭。设置 <code>metricsServer.pprofEnable = true</code> 后启用性能分析端点（不包含 <code>/debug/pprof/cmdline</code>）。</li>
+<li><strong>认证与 TLS</strong>：<code>metricsServer</code> 的用户名密码与 TLS 配置独立于 <code>webServer</code>。配置了用户名密码时，<code>/metrics</code> 和 pprof 端点均需 HTTP Basic Auth 认证，<code>/healthz</code> 保持匿名访问。</li>
+</ul>
+<h2 id="旧版-webserver-监控端点已废弃">旧版 <code>webServer</code> 监控端点（已废弃）</h2>
+<p><code>webServer</code> 上的 <code>/healthz</code>、<code>/metrics</code> 与 pprof 端点，以及 <code>enablePrometheus</code> 和 <code>webServer.pprofEnable</code> 配置项已自 v0.72.0 起废弃。它们会继续保留至 v0.80.0 发布之前，并可能在 v0.80.0 及之后的版本中移除。</p>
+<p>如仍需使用旧版接口，可在 <code>frps.toml</code> 中启用 <code>webServer</code> 并设置 <code>enablePrometheus = true</code>，通过 <code>http://{dashboard_addr}/metrics</code> 获取监控数据。建议将健康探针、Prometheus 采集与 pprof 迁移至 <code>metricsServer</code>，Dashboard 与管理 API 继续使用 <code>webServer</code>。</p>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

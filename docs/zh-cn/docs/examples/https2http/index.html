@@ -27,12 +27,12 @@
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="为本地 HTTP 服务启用 HTTPS">
   <meta itemprop="description" content="使用 `https2http` 插件将本地 HTTP 服务转换为 HTTPS 服务，以供外部访问。">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="65">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="77">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="为本地 HTTP 服务启用 HTTPS">
   <meta name="twitter:description" content="使用 `https2http` 插件将本地 HTTP 服务转换为 HTTPS 服务，以供外部访问。">
@@ -155,7 +155,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -179,7 +179,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -518,9 +518,12 @@ var _hmt = _hmt || [];
 </li>
 </ol>
 <p>通过按照以上步骤进行配置，您将能够为本地 HTTP 服务启用 HTTPS，以实现安全的外部访问。</p>
+<blockquote>
+<p>**提示：**从 v0.72.0 开始，证书文件在磁盘上续期后，只需执行 <code>frpc reload -c ./frpc.toml</code>（需启用 <code>webServer</code>），即可为配置未变的 <code>https2http</code> 和 <code>https2https</code> 代理热刷新证书且不中断已有连接。详见<a href="../../features/common/client/#%E5%8A%A8%E6%80%81%E9%85%8D%E7%BD%AE%E6%9B%B4%E6%96%B0">动态配置更新</a>。</p>
+</blockquote>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

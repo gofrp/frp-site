@@ -34,7 +34,7 @@ After waiting for a period of time, the client will create, update, or delete pr
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="Client">
   <meta itemprop="description" content="Dynamic Configuration Updates When you need to modify frpc proxy configuration, you can use the frpc reload command to achieve dynamic configuration file loading, usually completing proxy updates within seconds.
@@ -42,8 +42,8 @@ To enable this feature, you need to enable webServer in frpc to provide API serv
 webServer.addr = &#34;127.0.0.1&#34; webServer.port = 7400 Then execute the following command to reload the configuration:
 frpc reload -c ./frpc.toml
 After waiting for a period of time, the client will create, update, or delete proxies according to the new configuration file.">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="205">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="303">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Client">
   <meta name="twitter:description" content="Dynamic Configuration Updates When you need to modify frpc proxy configuration, you can use the frpc reload command to achieve dynamic configuration file loading, usually completing proxy updates within seconds.
@@ -170,7 +170,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -194,7 +194,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -503,7 +503,8 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">webServer</span><span class="p">.</span><span class="nx">port</span> <span class="p">=</span> <span class="mi">7400</span>
 </span></span></code></pre></div><p>Then execute the following command to reload the configuration:</p>
 <p><code>frpc reload -c ./frpc.toml</code></p>
-<p>After waiting for a period of time, the client will create, update, or delete proxies according to the new configuration file. Note that parameters in the non-proxy related common section cannot currently be modified except for start.</p>
+<p>After waiting for a period of time, the client will create, update, or delete proxies according to the new configuration file. Note that parameters in the non-proxy related common section cannot currently be modified except for <code>start</code>.</p>
+<p>Starting from v0.72.0, for unchanged proxies using the <code>https2http</code> or <code>https2https</code> client plugins, <code>frpc reload</code> also rereads their <code>crtPath</code> and <code>keyPath</code> files so externally renewed certificates take effect on new TLS handshakes without interrupting existing connections. Unchanged file contents leave the active certificate untouched. If either file cannot be read or the pair is invalid, the proxy keeps serving the previous certificate and reports the error in its status and logs while reload still succeeds; a subsequent successful reload clears the error. Auto-generated self-signed certificates are unchanged, and Store API updates do not refresh certificates on unchanged proxies.</p>
 <h2 id="command-line-proxy-status-view">Command Line Proxy Status View</h2>
 <p>frpc supports viewing proxy status information through the <code>frpc status -c ./frpc.toml</code> command. This feature requires enabling webServer in frpc.</p>
 <h2 id="using-proxy-to-connect-to-frps">Using Proxy to Connect to frps</h2>
@@ -516,7 +517,7 @@ var _hmt = _hmt || [];
 </span></span></code></pre></div><p>Setting <code>transport.proxyURL</code> to <code>socks5://user:pwd@192.168.1.128:8080</code> can also connect to SOCKS5 proxy.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>

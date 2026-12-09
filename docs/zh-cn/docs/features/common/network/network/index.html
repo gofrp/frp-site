@@ -42,7 +42,7 @@ TCP 多路复用 客户端和服务器端之间的连接支持多路复用，不
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
+    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
 
   <meta itemprop="name" content="通信安全及优化">
   <meta itemprop="description" content="加密与压缩 注: 当 frpc 和 frps 之间启用了 TLS 之后，流量会被全局加密，不再需要配置单个代理上的加密，新版本中已经默认启用。
@@ -54,8 +54,8 @@ TCP 多路复用 客户端和服务器端之间的连接支持多路复用，不
 TCP 多路复用 客户端和服务器端之间的连接支持多路复用，不再需要为每一个用户请求创建一个连接，使连接建立的延迟降低，并且避免了大量文件描述符的占用，使 frp 可以承载更高的并发数。
 该功能默认启用，如需关闭，可以在 frps.toml 和 frpc.toml 中配置，该配置项在服务端和客户端必须一致：
 # frps.toml 和 frpc.toml 中 transport.tcpMux = false 连接池 默认情况下，当用户请求建立连接后，frps 才会请求 frpc 主动与后端服务建立一个连接。当为指定的代理启用连接池后，frp 会预先和后端服务建立起指定数量的连接，每次接收到用户请求后，会从连接池中取出一个连接和用户连接关联起来，避免了等待与后端服务建立连接以及 frpc 和 frps 之间传递控制信息的时间。">
-  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
-  <meta itemprop="wordCount" content="208">
+  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="wordCount" content="316">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="通信安全及优化">
   <meta name="twitter:description" content="加密与压缩 注: 当 frpc 和 frps 之间启用了 TLS 之后，流量会被全局加密，不再需要配置单个代理上的加密，新版本中已经默认启用。
@@ -186,7 +186,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -210,7 +210,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
+    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -485,6 +485,7 @@ var _hmt = _hmt || [];
     <li><a href="#连接池">连接池</a></li>
     <li><a href="#支持-kcp-协议">支持 KCP 协议</a></li>
     <li><a href="#支持-quic-协议">支持 QUIC 协议</a></li>
+    <li><a href="#传输线协议v1--v2">传输线协议（v1 / v2）</a></li>
   </ul>
 </nav></div>
 
@@ -591,9 +592,22 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">protocol</span> <span class="p">=</span> <span class="s2">&#34;quic&#34;</span>
 </span></span></code></pre></div></li>
 </ol>
+<h2 id="传输线协议v1--v2">传输线协议（v1 / v2）</h2>
+<p><em>Added in v0.69.0</em></p>
+<p>frp 支持在 <code>frpc.toml</code> 中通过 <code>transport.wireProtocol</code> 选择 <code>frpc</code> 与 <code>frps</code> 之间的内部线协议版本，可选值为 <code>&quot;v1&quot;</code> 和 <code>&quot;v2&quot;</code>，当前默认仍为 <code>&quot;v1&quot;</code>。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverAddr</span> <span class="p">=</span> <span class="s2">&#34;x.x.x.x&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverPort</span> <span class="p">=</span> <span class="mi">7000</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">wireProtocol</span> <span class="p">=</span> <span class="s2">&#34;v2&#34;</span>
+</span></span></code></pre></div><ul>
+<li><strong>版本要求</strong>：启用 <code>transport.wireProtocol = &quot;v2&quot;</code> 需将 <code>frpc</code> 和 <code>frps</code> 均升级至支持 <code>v2</code> 的版本，开启 <code>v2</code> 的 <code>frpc</code> 无法连接旧版 <code>frps</code>。在线客户端当前协商的协议版本（<code>v1</code> 或 <code>v2</code>）会展示在 <code>frps</code> Dashboard 与 <code>/api/clients</code> 接口中。</li>
+<li><strong>控制通道 AEAD 加密</strong>：启用 <code>v2</code> 后，控制通道会在登录握手后协商 AEAD 加密算法（支持 <code>xchacha20-poly1305</code> 与 <code>aes-256-gcm</code>）。<code>frpc</code> 根据本机 AES-GCM 硬件支持情况通告优先顺序，由 <code>frps</code> 选择首个支持的算法。</li>
+<li><strong>UDP、SUDP 与 XTCP</strong>：自 v0.69.1 起，<code>v2</code> 同样覆盖普通 UDP、SUDP 负载以及 XTCP 的 <code>NatHoleSid</code> 消息（若为 SUDP 启用 <code>v2</code>，请先同时升级 proxy 与 visitor 两端的 <code>frpc</code>，或暂保持 <code>v1</code>）。自 v0.71.0 起，<code>v2</code> 下的 UDP 和 SUDP 负载会协商使用更紧凑的二进制编解码，对端不支持时自动回退到 JSON（<code>v1</code> 保持 JSON）。</li>
+<li><strong>废弃计划</strong>：<code>v1</code> 将在未来版本中 <code>v2</code> 成为默认协议后进入废弃期，会继续兼容至 v0.78.0 发布之前，并可能在 v0.78.0 及之后移除。</li>
+</ul>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
 </div>
 
 </div>
