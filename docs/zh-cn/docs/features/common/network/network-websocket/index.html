@@ -30,14 +30,14 @@ websocket 与 wss 的区别 两种协议都会通过固定的 HTTP 升级路径 
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:50:47+08:00">
+    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
 
   <meta itemprop="name" content="WebSocket 与 WSS 传输">
   <meta itemprop="description" content="frp 支持将 frpc 与 frps 之间的底层通信封装在 WebSocket（websocket）或 WebSocket Secure（wss）协议中。这在中间网络或防火墙仅放行 HTTP/HTTPS 流量，或者需要将 frps 隐藏在反向代理、CDN 的 443 端口之后时非常实用。
 websocket 与 wss 的区别 两种协议都会通过固定的 HTTP 升级路径 /~!frp 将 frp 隧道流量封装在 WebSocket 二进制帧中，但两者的 TLS 处理层级不同：
 协议 外层连接方式 直连 frps bindPort 典型适用场景 websocket 明文 HTTP WebSocket 升级（ws://） 支持 直接连接 frps 的 bindPort（或经由普通 HTTP 反代转发）。当 transport.tls.enable = true（默认开启）时，frp 会在 WebSocket 隧道内部建立自身的 TLS 加密层。 wss 先建立标准外层 TLS，再发起 WebSocket 升级（wss://） 不支持 经由终止 TLS 的反向代理（如 Nginx、Caddy）或 CDN 接入。frps 不会在 bindPort 上解开 wss 的外层 TLS。 在 frpc 端，当配置 transport.">
-  <meta itemprop="dateModified" content="2026-12-09T21:50:47+08:00">
-  <meta itemprop="wordCount" content="589">
+  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
+  <meta itemprop="wordCount" content="617">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="WebSocket 与 WSS 传输">
   <meta name="twitter:description" content="frp 支持将 frpc 与 frps 之间的底层通信封装在 WebSocket（websocket）或 WebSocket Secure（wss）协议中。这在中间网络或防火墙仅放行 HTTP/HTTPS 流量，或者需要将 frps 隐藏在反向代理、CDN 的 443 端口之后时非常实用。
@@ -162,7 +162,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.588e25d3ad78c562feb806c762da68ae.json"
+    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -186,7 +186,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.588e25d3ad78c562feb806c762da68ae.json"
+    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -553,6 +553,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">method</span> <span class="p">=</span> <span class="s2">&#34;token&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">token</span> <span class="p">=</span> <span class="s2">&#34;your-token&#34;</span>
 </span></span></code></pre></div><p><strong>重要提示：不要在 <code>frps.toml</code> 中开启 <code>transport.tls.force = true</code></strong>（也不要在 <code>frps.toml</code> 中配置 <code>transport.tls.trustedCaFile</code>，否则默认会自动开启 <code>transport.tls.force = true</code>）。在 <code>wss</code> 模式下，外层 TLS 已在反向代理处终止，而 <code>frpc</code> 不会在 WebSocket 流内部再次发起内层 TLS 握手；若开启 <code>transport.tls.force = true</code>，<code>frps</code> 会因检测到 WebSocket 内部为非 TLS 流量而拒绝连接。</p>
+<p>由于反向代理到 <code>frps</code> 之间传输的是不带内层 frp TLS 的明文 WebSocket 流量，同机部署时建议将 <code>frps</code> 仅监听在回环地址（<code>127.0.0.1</code>）；若反向代理与 <code>frps</code> 部署在不同主机，请确保这段后端链路位于私有网络内或另行加密保护。</p>
 <h3 id="2-反向代理配置">2. 反向代理配置</h3>
 <p><code>frpc</code> 固定向 <code>/~!frp</code> 路径发起 WebSocket 升级请求。请在反向代理上完成 TLS 终止，并将 <code>/~!frp</code> 原样（不要重写或剥离路径）通过 HTTP/1.1 WebSocket 升级转发到 <code>frps</code> 的 <code>bindPort</code>。</p>
 <h4 id="nginx-配置示例">Nginx 配置示例</h4>
@@ -596,8 +597,8 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">method</span> <span class="p">=</span> <span class="s2">&#34;token&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">token</span> <span class="p">=</span> <span class="s2">&#34;your-token&#34;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c"># 校验反向代理的 TLS 证书</span>
-</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">trustedCaFile</span> <span class="p">=</span> <span class="s2">&#34;/etc/ssl/certs/ca-certificates.crt&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c"># 使用系统根证书校验反向代理的 TLS 证书（v0.72.0+）</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">useSystemCa</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">proxies</span><span class="p">]]</span>
 </span></span><span class="line"><span class="cl"><span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;ssh&#34;</span>
@@ -607,7 +608,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">remotePort</span> <span class="p">=</span> <span class="mi">6000</span>
 </span></span></code></pre></div><h4 id="tls-证书校验与-servername-说明">TLS 证书校验与 <code>serverName</code> 说明</h4>
 <ul>
-<li><strong><code>transport.tls.trustedCaFile</code></strong>：默认情况下，若未配置信任源，<code>frpc</code> 不会校验证书合法性。如需校验反向代理的 TLS 证书，请将 <code>transport.tls.trustedCaFile</code> 指向签发该证书的 CA 文件路径（若反代使用 Let&rsquo;s Encrypt 等公共 CA，可指向系统根证书包如 <code>/etc/ssl/certs/ca-certificates.crt</code>；若使用自签 CA，则指向自定义的 <code>ca.crt</code>；在 v0.72.0 及以上版本中，也可设置 <code>transport.tls.useSystemCa = true</code> 直接使用系统根证书库）。</li>
+<li><strong><code>transport.tls.useSystemCa</code> 与 <code>transport.tls.trustedCaFile</code></strong>：默认情况下，若未配置信任源，<code>frpc</code> 不会校验证书合法性。在 v0.72.0 及以上版本中，对于 Let&rsquo;s Encrypt 等公共 CA 签发的证书，推荐设置 <code>transport.tls.useSystemCa = true</code> 直接使用操作系统根证书库进行校验。若使用私有或自签 CA，或在低于 v0.72.0 的旧版本中，请将 <code>transport.tls.trustedCaFile</code> 指向对应的 CA 证书文件（例如自定义的 <code>ca.crt</code> 或系统根证书包路径）。在 v0.72.0 及以上版本中，两者也可同时配置以叠加信任。</li>
 <li><strong><code>transport.tls.serverName</code></strong>：同时决定外层 TLS 握手的 SNI / 证书校验域名，以及 <code>wss</code> 升级请求中的 HTTP <code>Host</code> 头（<code>wss://&lt;serverName&gt;/~!frp</code>），默认与 <code>serverAddr</code> 一致。如果 <code>serverAddr</code> 填写的是 IP 地址（或与反向代理虚拟主机及证书域名不一致），必须显式设置 <code>transport.tls.serverName</code>：</li>
 </ul>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
@@ -615,13 +616,13 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">serverPort</span> <span class="p">=</span> <span class="mi">443</span>
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">protocol</span> <span class="p">=</span> <span class="s2">&#34;wss&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">serverName</span> <span class="p">=</span> <span class="s2">&#34;frp.example.com&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">trustedCaFile</span> <span class="p">=</span> <span class="s2">&#34;/etc/ssl/certs/ca-certificates.crt&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">useSystemCa</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span></code></pre></div><h2 id="常见错误排查">常见错误排查</h2>
 <h3 id="connect-to-server-error-unexpected-eof"><code>connect to server error: unexpected EOF</code></h3>
 <p>当 <code>frpc.toml</code> 中设置了 <code>transport.protocol = &quot;wss&quot;</code>，但 <code>serverAddr</code> 和 <code>serverPort</code> <strong>直接指向了 <code>frps</code> 的 <code>bindPort</code></strong> 时，通常会出现该报错：</p>
 <ul>
-<li><code>frpc</code> 首先发送外层 TLS ClientHello（首字节 <code>0x16</code>），因此 <code>frps</code> 在 <code>bindPort</code> 上的多路复用器无法匹配明文的 <code>GET /~!frp</code> 前缀，会将该连接交给普通的 frp TCP 监听器处理。</li>
-<li><code>frps</code> 完成 TLS 握手后期望读取二进制的 yamux/frp 协议帧，却收到了 HTTP 的 <code>GET /~!frp</code> 升级请求，随即直接关闭连接，导致 <code>frpc</code> 报 <code>unexpected EOF</code>。</li>
+<li><code>frpc</code> 首先发送外层 TLS ClientHello（首字节 <code>0x16</code>），因此 <code>frps</code> 在 <code>bindPort</code> 上的多路复用器无法匹配明文的 <code>GET /~!frp</code> 前缀，会将该连接交给 frp 的 TLS 监听器（若 <code>vhostHTTPSPort</code> 与 <code>bindPort</code> 共用端口，则交给 HTTPS vhost 多路复用器）处理。</li>
+<li>在 frp TLS 监听器上，<code>frps</code> 完成 TLS 握手后期望读取二进制的 yamux/frp 协议帧，却收到了 HTTP 的 <code>GET /~!frp</code> 升级请求，随即直接关闭连接，导致 <code>frpc</code> 报 <code>unexpected EOF</code>。</li>
 </ul>
 <p><strong>解决方法</strong>：如果直接连接 <code>frps</code> 的 <code>bindPort</code>，请改用 <code>transport.protocol = &quot;websocket&quot;</code>；如果必须使用 <code>wss</code>，请在 <code>frps</code> 前置 TLS 终止反向代理，并将 <code>frpc</code> 指向反向代理的 HTTPS 端口。</p>
 <h3 id="frps-日志报-non-tls-connection-received-on-a-tlsonly-server"><code>frps</code> 日志报 <code>non-TLS connection received on a TlsOnly server</code></h3>
@@ -634,7 +635,7 @@ var _hmt = _hmt || [];
 </ul>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/44ae329dc3d2e7e276da633174211a3df34a4b87">docs: add WebSocket and WSS transport setup guide (#113) (44ae329)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
 </div>
 
 </div>

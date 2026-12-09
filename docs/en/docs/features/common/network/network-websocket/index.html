@@ -30,14 +30,14 @@ Protocol Outer Connection Direct to frps bindPort Typical Use Case websocket Pla
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T21:50:47+08:00">
+    <meta property="article:modified_time" content="2026-12-09T21:58:29+08:00">
 
   <meta itemprop="name" content="WebSocket and WSS Transport">
   <meta itemprop="description" content="frp supports encapsulating communication between frpc and frps over WebSocket (websocket) or WebSocket Secure (wss), which is useful when network intermediaries or firewalls only allow HTTP/HTTPS traffic, or when placing frps behind a reverse proxy or CDN on port 443.
 Difference Between websocket and wss Both protocols encapsulate the frp tunnel in WebSocket binary frames using the HTTP upgrade path /~!frp, but they handle TLS at different layers:
 Protocol Outer Connection Direct to frps bindPort Typical Use Case websocket Plain HTTP WebSocket upgrade (ws://) Supported Connecting directly to frps bindPort (or via a plain HTTP proxy).">
-  <meta itemprop="dateModified" content="2026-12-09T21:50:47+08:00">
-  <meta itemprop="wordCount" content="1054">
+  <meta itemprop="dateModified" content="2026-12-09T21:58:29+08:00">
+  <meta itemprop="wordCount" content="1124">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="WebSocket and WSS Transport">
   <meta name="twitter:description" content="frp supports encapsulating communication between frpc and frps over WebSocket (websocket) or WebSocket Secure (wss), which is useful when network intermediaries or firewalls only allow HTTP/HTTPS traffic, or when placing frps behind a reverse proxy or CDN on port 443.
@@ -162,7 +162,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.588e25d3ad78c562feb806c762da68ae.json"
+    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -186,7 +186,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.588e25d3ad78c562feb806c762da68ae.json"
+    data-offline-search-index-json-src="/offline-search-index.acfdf4e2d200a9ef293b1e7a998af80b.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -553,6 +553,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">method</span> <span class="p">=</span> <span class="s2">&#34;token&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">token</span> <span class="p">=</span> <span class="s2">&#34;your-token&#34;</span>
 </span></span></code></pre></div><p><strong>Important: Do not enable <code>transport.tls.force = true</code> on <code>frps</code></strong> (and do not set <code>transport.tls.trustedCaFile</code> in <code>frps.toml</code>, which enables <code>transport.tls.force = true</code> by default). In <code>wss</code> mode, outer TLS is terminated by the reverse proxy, and <code>frpc</code> does not perform a second inner TLS handshake inside the WebSocket stream. If <code>transport.tls.force = true</code> is set, <code>frps</code> will reject the forwarded WebSocket stream as a non-TLS connection.</p>
+<p>Because the reverse-proxy-to-<code>frps</code> hop carries plain WebSocket traffic without an inner frp TLS layer, keep <code>frps</code> on loopback (<code>127.0.0.1</code>) when co-located with the reverse proxy; if the reverse proxy and <code>frps</code> run on different hosts, keep that backend link on a private network or protect it separately.</p>
 <h3 id="2-reverse-proxy-configuration">2. Reverse Proxy Configuration</h3>
 <p><code>frpc</code> initiates the WebSocket handshake at the fixed path <code>/~!frp</code>. Configure your reverse proxy to terminate TLS and forward <code>/~!frp</code> to <code>frps</code>&rsquo;s <code>bindPort</code> as an HTTP/1.1 WebSocket upgrade without rewriting or stripping the <code>/~!frp</code> path.</p>
 <h4 id="nginx-example">Nginx Example</h4>
@@ -596,8 +597,8 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">method</span> <span class="p">=</span> <span class="s2">&#34;token&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">token</span> <span class="p">=</span> <span class="s2">&#34;your-token&#34;</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c"># Verify the reverse proxy&#39;s TLS certificate</span>
-</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">trustedCaFile</span> <span class="p">=</span> <span class="s2">&#34;/etc/ssl/certs/ca-certificates.crt&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c"># Verify the reverse proxy&#39;s TLS certificate using system CAs (v0.72.0+)</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">useSystemCa</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">proxies</span><span class="p">]]</span>
 </span></span><span class="line"><span class="cl"><span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;ssh&#34;</span>
@@ -607,7 +608,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">remotePort</span> <span class="p">=</span> <span class="mi">6000</span>
 </span></span></code></pre></div><h4 id="tls-certificate-verification-and-servername">TLS Certificate Verification and <code>serverName</code></h4>
 <ul>
-<li><strong><code>transport.tls.trustedCaFile</code></strong>: By default, <code>frpc</code> skips server certificate verification unless a trust source is configured. To verify the reverse proxy&rsquo;s certificate, set <code>transport.tls.trustedCaFile</code> to the CA certificate file that signed the proxy&rsquo;s certificate (for a public CA such as Let&rsquo;s Encrypt, point to the system CA bundle such as <code>/etc/ssl/certs/ca-certificates.crt</code>; for a private CA, point to your custom <code>ca.crt</code>; in v0.72.0+, you can also set <code>transport.tls.useSystemCa = true</code> to trust the operating system&rsquo;s root CA store).</li>
+<li><strong><code>transport.tls.useSystemCa</code> and <code>transport.tls.trustedCaFile</code></strong>: By default, <code>frpc</code> skips server certificate verification unless a trust source is configured. In v0.72.0+, set <code>transport.tls.useSystemCa = true</code> to verify certificates signed by public CAs (such as Let&rsquo;s Encrypt) against the operating system&rsquo;s root CA store. For a private CA—or on frp versions earlier than v0.72.0—set <code>transport.tls.trustedCaFile</code> to the CA certificate file (for example, your custom <code>ca.crt</code>, or your OS CA bundle path). In v0.72.0+, both options can also be combined to trust system CAs plus additional private CAs.</li>
 <li><strong><code>transport.tls.serverName</code></strong>: Specifies both the TLS SNI / certificate verification hostname and the HTTP <code>Host</code> header sent in the <code>wss</code> upgrade request (<code>wss://&lt;serverName&gt;/~!frp</code>). It defaults to <code>serverAddr</code>. If <code>serverAddr</code> is an IP address (or differs from the domain configured on the reverse proxy and certificate), set <code>transport.tls.serverName</code> explicitly:</li>
 </ul>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
@@ -615,13 +616,13 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">serverPort</span> <span class="p">=</span> <span class="mi">443</span>
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">protocol</span> <span class="p">=</span> <span class="s2">&#34;wss&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">serverName</span> <span class="p">=</span> <span class="s2">&#34;frp.example.com&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">trustedCaFile</span> <span class="p">=</span> <span class="s2">&#34;/etc/ssl/certs/ca-certificates.crt&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">useSystemCa</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span></code></pre></div><h2 id="troubleshooting-common-errors">Troubleshooting Common Errors</h2>
 <h3 id="connect-to-server-error-unexpected-eof"><code>connect to server error: unexpected EOF</code></h3>
 <p>This error typically occurs when <code>transport.protocol = &quot;wss&quot;</code> is set in <code>frpc.toml</code> while <code>serverAddr</code> and <code>serverPort</code> point <strong>directly</strong> to <code>frps</code>&rsquo;s <code>bindPort</code>:</p>
 <ul>
-<li><code>frpc</code> starts with an outer TLS ClientHello (<code>0x16</code>), so <code>frps</code>&rsquo;s multiplexer on <code>bindPort</code> does not match the plain <code>GET /~!frp</code> WebSocket prefix and routes the connection to the raw frp TCP listener instead.</li>
-<li>After completing the TLS handshake, <code>frps</code> expects binary yamux/frp frames, receives the HTTP <code>GET /~!frp</code> upgrade request, and closes the connection immediately, resulting in <code>unexpected EOF</code> on <code>frpc</code>.</li>
+<li><code>frpc</code> starts with an outer TLS ClientHello (<code>0x16</code>), so <code>frps</code>&rsquo;s multiplexer on <code>bindPort</code> does not match the plain <code>GET /~!frp</code> WebSocket prefix and routes the connection to frp&rsquo;s TLS listener (or the HTTPS vhost muxer if <code>vhostHTTPSPort</code> shares <code>bindPort</code>) instead.</li>
+<li>On frp&rsquo;s TLS listener, <code>frps</code> completes the TLS handshake and expects binary yamux/frp frames, receives the HTTP <code>GET /~!frp</code> upgrade request, and closes the connection immediately, resulting in <code>unexpected EOF</code> on <code>frpc</code>.</li>
 </ul>
 <p><strong>Fix</strong>: Either use <code>transport.protocol = &quot;websocket&quot;</code> when connecting directly to <code>frps</code> <code>bindPort</code>, or place a TLS-terminating reverse proxy in front of <code>frps</code> and point <code>frpc</code> to the reverse proxy&rsquo;s HTTPS port.</p>
 <h3 id="non-tls-connection-received-on-a-tlsonly-server-on-frps"><code>non-TLS connection received on a TlsOnly server</code> on <code>frps</code></h3>
@@ -634,7 +635,7 @@ var _hmt = _hmt || [];
 </ul>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/44ae329dc3d2e7e276da633174211a3df34a4b87">docs: add WebSocket and WSS transport setup guide (#113) (44ae329)</a>
+  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/172165acd926e1de97126ef90ce4bd2369a176c4">docs: refine WSS transport setup guide (#114) (172165a)</a>
 </div>
 
 </div>
