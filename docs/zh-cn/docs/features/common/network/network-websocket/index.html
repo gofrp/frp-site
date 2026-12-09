@@ -1,0 +1,677 @@
+<!doctype html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="zh-cn" class="no-js">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+
+
+<link rel="shortcut icon" href="/favicons/favicon.ico" >
+<link rel="apple-touch-icon" href="/favicons/apple-touch-icon-180x180.png" sizes="180x180">
+<link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicons/android-36x36.png" sizes="36x36">
+<link rel="icon" type="image/png" href="/favicons/android-48x48.png" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicons/android-72x72.png" sizes="72x72">
+<link rel="icon" type="image/png" href="/favicons/android-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/favicons/android-144x144.png" sizes="144x144">
+<link rel="icon" type="image/png" href="/favicons/android-192x192.png" sizes="192x192">
+
+<title>WebSocket 与 WSS 传输 | frp</title>
+<meta name="description" content="frp 支持将 frpc 与 frps 之间的底层通信封装在 WebSocket（websocket）或 WebSocket Secure（wss）协议中。这在中间网络或防火墙仅放行 HTTP/HTTPS 流量，或者需要将 frps 隐藏在反向代理、CDN 的 443 端口之后时非常实用。
+websocket 与 wss 的区别 两种协议都会通过固定的 HTTP 升级路径 /~!frp 将 frp 隧道流量封装在 WebSocket 二进制帧中，但两者的 TLS 处理层级不同：
+协议 外层连接方式 直连 frps bindPort 典型适用场景 websocket 明文 HTTP WebSocket 升级（ws://） 支持 直接连接 frps 的 bindPort（或经由普通 HTTP 反代转发）。当 transport.tls.enable = true（默认开启）时，frp 会在 WebSocket 隧道内部建立自身的 TLS 加密层。 wss 先建立标准外层 TLS，再发起 WebSocket 升级（wss://） 不支持 经由终止 TLS 的反向代理（如 Nginx、Caddy）或 CDN 接入。frps 不会在 bindPort 上解开 wss 的外层 TLS。 在 frpc 端，当配置 transport.">
+<meta property="og:url" content="/zh-cn/docs/features/common/network/network-websocket/">
+  <meta property="og:site_name" content="frp">
+  <meta property="og:title" content="WebSocket 与 WSS 传输">
+  <meta property="og:description" content="frp 支持将 frpc 与 frps 之间的底层通信封装在 WebSocket（websocket）或 WebSocket Secure（wss）协议中。这在中间网络或防火墙仅放行 HTTP/HTTPS 流量，或者需要将 frps 隐藏在反向代理、CDN 的 443 端口之后时非常实用。
+websocket 与 wss 的区别 两种协议都会通过固定的 HTTP 升级路径 /~!frp 将 frp 隧道流量封装在 WebSocket 二进制帧中，但两者的 TLS 处理层级不同：
+协议 外层连接方式 直连 frps bindPort 典型适用场景 websocket 明文 HTTP WebSocket 升级（ws://） 支持 直接连接 frps 的 bindPort（或经由普通 HTTP 反代转发）。当 transport.tls.enable = true（默认开启）时，frp 会在 WebSocket 隧道内部建立自身的 TLS 加密层。 wss 先建立标准外层 TLS，再发起 WebSocket 升级（wss://） 不支持 经由终止 TLS 的反向代理（如 Nginx、Caddy）或 CDN 接入。frps 不会在 bindPort 上解开 wss 的外层 TLS。 在 frpc 端，当配置 transport.">
+  <meta property="og:locale" content="zh_cn">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+    <meta property="article:modified_time" content="2026-12-09T21:50:47+08:00">
+
+  <meta itemprop="name" content="WebSocket 与 WSS 传输">
+  <meta itemprop="description" content="frp 支持将 frpc 与 frps 之间的底层通信封装在 WebSocket（websocket）或 WebSocket Secure（wss）协议中。这在中间网络或防火墙仅放行 HTTP/HTTPS 流量，或者需要将 frps 隐藏在反向代理、CDN 的 443 端口之后时非常实用。
+websocket 与 wss 的区别 两种协议都会通过固定的 HTTP 升级路径 /~!frp 将 frp 隧道流量封装在 WebSocket 二进制帧中，但两者的 TLS 处理层级不同：
+协议 外层连接方式 直连 frps bindPort 典型适用场景 websocket 明文 HTTP WebSocket 升级（ws://） 支持 直接连接 frps 的 bindPort（或经由普通 HTTP 反代转发）。当 transport.tls.enable = true（默认开启）时，frp 会在 WebSocket 隧道内部建立自身的 TLS 加密层。 wss 先建立标准外层 TLS，再发起 WebSocket 升级（wss://） 不支持 经由终止 TLS 的反向代理（如 Nginx、Caddy）或 CDN 接入。frps 不会在 bindPort 上解开 wss 的外层 TLS。 在 frpc 端，当配置 transport.">
+  <meta itemprop="dateModified" content="2026-12-09T21:50:47+08:00">
+  <meta itemprop="wordCount" content="589">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="WebSocket 与 WSS 传输">
+  <meta name="twitter:description" content="frp 支持将 frpc 与 frps 之间的底层通信封装在 WebSocket（websocket）或 WebSocket Secure（wss）协议中。这在中间网络或防火墙仅放行 HTTP/HTTPS 流量，或者需要将 frps 隐藏在反向代理、CDN 的 443 端口之后时非常实用。
+websocket 与 wss 的区别 两种协议都会通过固定的 HTTP 升级路径 /~!frp 将 frp 隧道流量封装在 WebSocket 二进制帧中，但两者的 TLS 处理层级不同：
+协议 外层连接方式 直连 frps bindPort 典型适用场景 websocket 明文 HTTP WebSocket 升级（ws://） 支持 直接连接 frps 的 bindPort（或经由普通 HTTP 反代转发）。当 transport.tls.enable = true（默认开启）时，frp 会在 WebSocket 隧道内部建立自身的 TLS 加密层。 wss 先建立标准外层 TLS，再发起 WebSocket 升级（wss://） 不支持 经由终止 TLS 的反向代理（如 Nginx、Caddy）或 CDN 接入。frps 不会在 bindPort 上解开 wss 的外层 TLS。 在 frpc 端，当配置 transport.">
+
+
+
+
+<link rel="preload" href="/scss/main.min.d093e3ad0a03b465f821568aa483a85a582d17b7bf93895ce147736c5beafd9a.css" as="style">
+<link href="/scss/main.min.d093e3ad0a03b465f821568aa483a85a582d17b7bf93895ce147736c5beafd9a.css" rel="stylesheet" integrity="">
+
+<script
+  src="/js/jquery-3.7.1.min.js"
+  integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+  crossorigin="anonymous"></script>
+<script
+  src="/js/lunr-2.3.9.min.js"
+  integrity="sha384-203J0SNzyqHby3iU6hzvzltrWi/M41wOP5Gu+BiJMz5nwKykbkUx8Kp7iti0Lpli"
+  crossorigin="anonymous"></script>
+<script src="/js/language-switcher.js"></script>
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+      var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?3e71b775dd51aa4d6720c9f6e0dca126";
+          var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+
+  </head>
+  <body class="td-page">
+    <header>
+      <nav class="td-navbar js-navbar-scroll" data-bs-theme="dark">
+<div class="container-fluid flex-column flex-md-row">
+  <a class="navbar-brand" href="/zh-cn/"><span class="navbar-brand__logo navbar-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 196"><path d="M0 0C1.55372433 1.34031496 3.09552869 2.69457421 4.625 4.0625c.82886719.68707031 1.65773437 1.37414062 2.51171875 2.08203125C25.42258854 21.68612043 36.54980032 44.43390409 39.3125 68.125c2.07030459 26.82769694-4.71759167 51.88460621-21.6875 72.9375C16.95984375 141.89265625 16.2946875 142.7228125 15.609375 143.578125-.48954121 162.53907075-23.36088313 173.85843847-47.9453125 176.78515625-71.93322964 178.72495365-97.49538979 173.22783488-116.75 158.125-118.30372433 156.78468504-119.84552869 155.43042579-121.375 154.0625-122.20386719 153.37542969-123.03273437 152.68835938-123.88671875 151.98046875-142.17258854 136.43887957-153.29980032 113.69109591-156.0625 90-158.13280459 63.17230306-151.34490833 38.11539379-134.375 17.0625-133.70984375 16.23234375-133.0446875 15.4021875-132.359375 14.546875-116.26045879-4.41407075-93.38911687-15.73343847-68.8046875-18.66015625-44.81677036-20.59995365-19.25461021-15.10283488.0.0z" fill="#307fec" transform="translate(156.375,18.9375)"/><path d="M0 0C9.14866886.037533 17.22012512 2.42754171 25.875 5.3125 25.24816224 9.20323238 24.06490291 12.41180682 22.40625 15.98046875 21.91769531 17.03814453 21.42914063 18.09582031 20.92578125 19.18554688 20.41402344 20.27931641 19.90226562 21.37308594 19.375 22.5 18.86324219 23.60537109 18.35148437 24.71074219 17.82421875 25.84960938 14.22879464 33.60491071 14.22879464 33.60491071 12.875 36.3125c6.6.0 13.2.0 20 0-2.74311757 8.2293527-5.81983443 14.5072504-10 22-6.6.0-13.2.0-20 0-.66 1.98-1.32 3.96-2 6C-.30574675 66.89295828-1.51012196 69.4485972-2.75 72-7.20837762 81.30592927-11.1713474 90.78137319-15.125 100.3125c-11.55.0-23.1.0-35 0 1.12511809-6.75070855 1.12511809-6.75070855 2.92578125-10.4609375C-46.81443359 89.04976563-46.42964844 88.24796875-46.03320312 87.421875-45.63037109 86.60203125-45.22753906 85.7821875-44.8125 84.9375-44.42126953 84.12539062-44.03003906 83.31328125-43.62695312 82.4765625c1.48804651-3.07973806 2.98287133-6.15404921 4.54638671-9.19628906C-37.35389762 69.91812423-35.79432282 66.56321047-34.42578125 63.0390625-31.06119644 54.44632958-27.11915997 46.09069224-23.3125 37.6875c1.57027085-3.47078555 3.13906321-6.94223608 4.70703125-10.4140625C-18.22574921 26.43367371-17.84602966 25.59390991-17.45480347 24.72869873c2.79794821-6.20059747 5.53869159-12.4246724 8.22062683-18.67636108C-6.76291797.33468549-6.2733019.13332521.0.0z" fill="#fcfdfe" transform="translate(86.125,50.6875)"/><path d="M0 0C5.49110072-.07550699 10.98188377-.12922511 16.47338867-.16479492c1.85877765-.01486511 3.71752171-.03516313 5.57617188-.06152344C56.20891765-.69780069 56.20891765-.69780069 69 7 69.88558594 7.51433594 69.88558594 7.51433594 70.7890625 8.0390625 73.62173603 9.79773659 75.12383176 11.18574763 77 14c.265625 2.92578125.265625 2.92578125.25 6.3125C77.25773437 21.97732422 77.25773437 21.97732422 77.265625 23.67578125 77 27 77 27 75 33c-11.55.0-23.1.0-35 0C40.33 31.02 40.66 29.04 41 27 41.92939473 18.83651171 41.92939473 18.83651171 39 11.5 30.21072208 4.17560173 20.01523416 2.92347445 8.9375 1.875c-.86560547-.08636719-1.73121094-.17273437-2.62304688-.26171875C4.21011156 1.40400971 2.10511876 1.20130332.0 1 0 .67.0.34.0.0z" fill="#f8fafe" transform="translate(83,45)"/></svg></span><span class="navbar-brand__name">frp</span></a>
+  <div class="td-navbar-nav-scroll ms-md-auto" id="main_navbar">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link active" href="/zh-cn/docs/"><span>文档</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/zh-cn/release/"><span>版本历史</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/zh-cn/sponsors/"><i class='fas fa-heart'></i><span>Sponsors</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="https://github.com/fatedier/frp" target="_blank" rel="noopener"><i class='fab fa-github'></i><span>Github</span></a>
+      </li>
+      <li class="nav-item dropdown d-none d-lg-block">
+        <div class="dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">中文</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="/en/docs/features/common/network/network-websocket/">English</a></li>
+    </ul>
+</div></li>
+      <li class="td-light-dark-menu nav-item dropdown">
+        <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="check2" viewBox="0 0 16 16">
+    <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+  </symbol>
+  <symbol id="circle-half" viewBox="0 0 16 16">
+    <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+  </symbol>
+  <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+    <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+    <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
+  </symbol>
+  <symbol id="sun-fill" viewBox="0 0 16 16">
+    <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+  </symbol>
+</svg>
+
+<button class="btn btn-link nav-link dropdown-toggle d-flex align-items-center"
+        id="bd-theme"
+        type="button"
+        aria-expanded="false"
+        data-bs-toggle="dropdown"
+        data-bs-display="static"
+        aria-label="Toggle theme (auto)">
+  <svg class="bi my-1 theme-icon-active"><use href="#circle-half"></use></svg>
+</button>
+<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme-text">
+  <li>
+    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+      <svg class="bi me-2 opacity-50"><use href="#sun-fill"></use></svg>
+      Light
+      <svg class="bi ms-auto d-none"><use href="#check2"></use></svg>
+    </button>
+  </li>
+  <li>
+    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+      <svg class="bi me-2 opacity-50"><use href="#moon-stars-fill"></use></svg>
+      Dark
+      <svg class="bi ms-auto d-none"><use href="#check2"></use></svg>
+    </button>
+  </li>
+  <li>
+    <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+      <svg class="bi me-2 opacity-50"><use href="#circle-half"></use></svg>
+      Auto
+      <svg class="bi ms-auto d-none"><use href="#check2"></use></svg>
+    </button>
+  </li>
+</ul>
+
+      </li>
+      </ul>
+  </div>
+  <div class="d-none d-lg-block">
+    <div class="td-search td-search--offline">
+  <div class="td-search__icon"></div>
+  <input
+    type="search"
+    class="td-search__input form-control"
+    placeholder="站内搜索…"
+    aria-label="站内搜索…"
+    autocomplete="off"
+    
+    data-offline-search-index-json-src="/offline-search-index.588e25d3ad78c562feb806c762da68ae.json"
+    data-offline-search-base-href="/"
+    data-offline-search-max-results="10"
+  >
+</div>
+  </div>
+</div>
+</nav>
+    </header>
+    <div class="container-fluid td-outer">
+      <div class="td-main">
+        <div class="row flex-xl-nowrap">
+          <aside class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+            <div id="td-sidebar-menu" class="td-sidebar__inner">
+  <form class="td-sidebar__search d-flex align-items-center">
+    <div class="td-search td-search--offline">
+  <div class="td-search__icon"></div>
+  <input
+    type="search"
+    class="td-search__input form-control"
+    placeholder="站内搜索…"
+    aria-label="站内搜索…"
+    autocomplete="off"
+    
+    data-offline-search-index-json-src="/offline-search-index.588e25d3ad78c562feb806c762da68ae.json"
+    data-offline-search-base-href="/"
+    data-offline-search-max-results="10"
+  >
+</div>
+    <button class="btn btn-link td-sidebar__toggle d-md-none p-0 ms-3 fas fa-bars" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
+    </button>
+  </form>
+  <nav class="td-sidebar-nav collapse foldable-nav" id="td-section-nav">
+    <div class="td-sidebar-nav__section nav-item dropdown d-block d-lg-none">
+      <div class="dropdown">
+  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">中文</a>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="/en/docs/features/common/network/network-websocket/">English</a></li>
+    </ul>
+</div>
+    </div>
+    <ul class="td-sidebar-nav__section pe-md-3 ul-0">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-zh-cndocs-li">
+  <a href="/zh-cn/docs/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section tree-root" id="m-zh-cndocs"><span class="">文档</span></a>
+  <ul class="ul-1">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsoverview-li">
+  <input type="checkbox" id="m-zh-cndocsoverview-check"/>
+  <label for="m-zh-cndocsoverview-check"><a href="/zh-cn/docs/overview/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsoverview"><span class="">概览</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-zh-cndocssetup-li">
+  <input type="checkbox" id="m-zh-cndocssetup-check"/>
+  <label for="m-zh-cndocssetup-check"><a href="/zh-cn/docs/setup/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocssetup"><span class="">安装</span></a></label>
+  
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocssetupsystemd-li">
+  <input type="checkbox" id="m-zh-cndocssetupsystemd-check"/>
+  <label for="m-zh-cndocssetupsystemd-check"><a href="/zh-cn/docs/setup/systemd/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocssetupsystemd"><span class="">使用 systemd</span></a></label>
+  
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsconcepts-li">
+  <input type="checkbox" id="m-zh-cndocsconcepts-check"/>
+  <label for="m-zh-cndocsconcepts-check"><a href="/zh-cn/docs/concepts/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsconcepts"><span class="">概念</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-zh-cndocsexamples-li">
+  <input type="checkbox" id="m-zh-cndocsexamples-check"/>
+  <label for="m-zh-cndocsexamples-check"><a href="/zh-cn/docs/examples/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsexamples"><span class="">示例</span></a></label>
+  
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesssh-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesssh-check"/>
+  <label for="m-zh-cndocsexamplesssh-check"><a href="/zh-cn/docs/examples/ssh/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesssh"><span class="">通过 SSH 访问内网机器</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesmultiple-ssh-over-same-port-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesmultiple-ssh-over-same-port-check"/>
+  <label for="m-zh-cndocsexamplesmultiple-ssh-over-same-port-check"><a href="/zh-cn/docs/examples/multiple-ssh-over-same-port/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesmultiple-ssh-over-same-port"><span class="">多个 SSH 服务复用同一端口</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesvhost-http-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesvhost-http-check"/>
+  <label for="m-zh-cndocsexamplesvhost-http-check"><a href="/zh-cn/docs/examples/vhost-http/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesvhost-http"><span class="">通过自定义域名访问内网的 Web 服务</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesdns-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesdns-check"/>
+  <label for="m-zh-cndocsexamplesdns-check"><a href="/zh-cn/docs/examples/dns/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesdns"><span class="">转发 DNS 查询请求</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesunix-domain-socket-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesunix-domain-socket-check"/>
+  <label for="m-zh-cndocsexamplesunix-domain-socket-check"><a href="/zh-cn/docs/examples/unix-domain-socket/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesunix-domain-socket"><span class="">转发 Unix 域套接字</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesstatic-file-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesstatic-file-check"/>
+  <label for="m-zh-cndocsexamplesstatic-file-check"><a href="/zh-cn/docs/examples/static-file/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesstatic-file"><span class="">对外提供简单的文件访问服务</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexampleshttps2http-li">
+  <input type="checkbox" id="m-zh-cndocsexampleshttps2http-check"/>
+  <label for="m-zh-cndocsexampleshttps2http-check"><a href="/zh-cn/docs/examples/https2http/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexampleshttps2http"><span class="">为本地 HTTP 服务启用 HTTPS</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesstcp-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesstcp-check"/>
+  <label for="m-zh-cndocsexamplesstcp-check"><a href="/zh-cn/docs/examples/stcp/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesstcp"><span class="">安全地暴露内网服务</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesxtcp-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesxtcp-check"/>
+  <label for="m-zh-cndocsexamplesxtcp-check"><a href="/zh-cn/docs/examples/xtcp/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesxtcp"><span class="">点对点内网穿透</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsexamplesvirtualnet-li">
+  <input type="checkbox" id="m-zh-cndocsexamplesvirtualnet-check"/>
+  <label for="m-zh-cndocsexamplesvirtualnet-check"><a href="/zh-cn/docs/examples/virtualnet/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsexamplesvirtualnet"><span class="">虚拟网络 (VirtualNet)</span></a></label>
+  
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-zh-cndocsfeatures-li">
+  <input type="checkbox" id="m-zh-cndocsfeatures-check" checked/>
+  <label for="m-zh-cndocsfeatures-check"><a href="/zh-cn/docs/features/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfeatures"><span class="">功能特性</span></a></label>
+  
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-zh-cndocsfeaturescommon-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommon-check" checked/>
+  <label for="m-zh-cndocsfeaturescommon-check"><a href="/zh-cn/docs/features/common/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfeaturescommon"><span class="">通用功能</span></a></label>
+  
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonconfigure-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonconfigure-check"/>
+  <label for="m-zh-cndocsfeaturescommonconfigure-check"><a href="/zh-cn/docs/features/common/configure/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonconfigure"><span class="">配置文件</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonmonitor-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonmonitor-check"/>
+  <label for="m-zh-cndocsfeaturescommonmonitor-check"><a href="/zh-cn/docs/features/common/monitor/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonmonitor"><span class="">监控</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonauthentication-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonauthentication-check"/>
+  <label for="m-zh-cndocsfeaturescommonauthentication-check"><a href="/zh-cn/docs/features/common/authentication/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonauthentication"><span class="">身份认证</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonui-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonui-check"/>
+  <label for="m-zh-cndocsfeaturescommonui-check"><a href="/zh-cn/docs/features/common/ui/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonui"><span class="">Web 界面</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-zh-cndocsfeaturescommonnetwork-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonnetwork-check" checked/>
+  <label for="m-zh-cndocsfeaturescommonnetwork-check"><a href="/zh-cn/docs/features/common/network/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfeaturescommonnetwork"><span class="">通信安全及优化</span></a></label>
+  
+  <ul class="ul-4 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonnetworknetwork-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonnetworknetwork-check"/>
+  <label for="m-zh-cndocsfeaturescommonnetworknetwork-check"><a href="/zh-cn/docs/features/common/network/network/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonnetworknetwork"><span class="">通信安全及优化</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonnetworknetwork-tls-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonnetworknetwork-tls-check"/>
+  <label for="m-zh-cndocsfeaturescommonnetworknetwork-tls-check"><a href="/zh-cn/docs/features/common/network/network-tls/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonnetworknetwork-tls"><span class="">自定义 TLS 协议加密</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-zh-cndocsfeaturescommonnetworknetwork-websocket-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonnetworknetwork-websocket-check" checked/>
+  <label for="m-zh-cndocsfeaturescommonnetworknetwork-websocket-check"><a href="/zh-cn/docs/features/common/network/network-websocket/" class="align-left ps-0  active td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonnetworknetwork-websocket"><span class="td-sidebar-nav-active-item">WebSocket 与 WSS 传输</span></a></label>
+  
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonload-balancer-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonload-balancer-check"/>
+  <label for="m-zh-cndocsfeaturescommonload-balancer-check"><a href="/zh-cn/docs/features/common/load-balancer/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonload-balancer"><span class="">负载均衡与健康检查</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonrealip-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonrealip-check"/>
+  <label for="m-zh-cndocsfeaturescommonrealip-check"><a href="/zh-cn/docs/features/common/realip/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonrealip"><span class="">获取用户真实 IP</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonrange-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonrange-check"/>
+  <label for="m-zh-cndocsfeaturescommonrange-check"><a href="/zh-cn/docs/features/common/range/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonrange"><span class="">端口范围映射</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonclient-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonclient-check"/>
+  <label for="m-zh-cndocsfeaturescommonclient-check"><a href="/zh-cn/docs/features/common/client/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonclient"><span class="">客户端</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonserver-manage-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonserver-manage-check"/>
+  <label for="m-zh-cndocsfeaturescommonserver-manage-check"><a href="/zh-cn/docs/features/common/server-manage/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonserver-manage"><span class="">服务端管理</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonclient-plugin-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonclient-plugin-check"/>
+  <label for="m-zh-cndocsfeaturescommonclient-plugin-check"><a href="/zh-cn/docs/features/common/client-plugin/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonclient-plugin"><span class="">客户端插件</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonserver-plugin-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonserver-plugin-check"/>
+  <label for="m-zh-cndocsfeaturescommonserver-plugin-check"><a href="/zh-cn/docs/features/common/server-plugin/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonserver-plugin"><span class="">服务端插件</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonssh-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonssh-check"/>
+  <label for="m-zh-cndocsfeaturescommonssh-check"><a href="/zh-cn/docs/features/common/ssh/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonssh"><span class="">SSH Tunnel Gateway</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonvirtualnet-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonvirtualnet-check"/>
+  <label for="m-zh-cndocsfeaturescommonvirtualnet-check"><a href="/zh-cn/docs/features/common/virtualnet/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonvirtualnet"><span class="">虚拟网络 (VirtualNet)</span></a></label>
+  
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturestcp-udp-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturestcp-udp-check"/>
+  <label for="m-zh-cndocsfeaturestcp-udp-check"><a href="/zh-cn/docs/features/tcp-udp/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfeaturestcp-udp"><span class="">TCP &amp; UDP</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-zh-cndocsfeatureshttp-https-li">
+  <input type="checkbox" id="m-zh-cndocsfeatureshttp-https-check"/>
+  <label for="m-zh-cndocsfeatureshttp-https-check"><a href="/zh-cn/docs/features/http-https/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfeatureshttp-https"><span class="">HTTP &amp; HTTPS</span></a></label>
+  
+  <ul class="ul-3 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeatureshttp-httpsheader-li">
+  <input type="checkbox" id="m-zh-cndocsfeatureshttp-httpsheader-check"/>
+  <label for="m-zh-cndocsfeatureshttp-httpsheader-check"><a href="/zh-cn/docs/features/http-https/header/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeatureshttp-httpsheader"><span class="">修改 HTTP 请求 Header</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeatureshttp-httpsauth-li">
+  <input type="checkbox" id="m-zh-cndocsfeatureshttp-httpsauth-check"/>
+  <label for="m-zh-cndocsfeatureshttp-httpsauth-check"><a href="/zh-cn/docs/features/http-https/auth/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeatureshttp-httpsauth"><span class="">设置 BasicAuth 鉴权</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeatureshttp-httpssubdomain-li">
+  <input type="checkbox" id="m-zh-cndocsfeatureshttp-httpssubdomain-check"/>
+  <label for="m-zh-cndocsfeatureshttp-httpssubdomain-check"><a href="/zh-cn/docs/features/http-https/subdomain/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeatureshttp-httpssubdomain"><span class="">自定义二级域名</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeatureshttp-httpsroute-li">
+  <input type="checkbox" id="m-zh-cndocsfeatureshttp-httpsroute-check"/>
+  <label for="m-zh-cndocsfeatureshttp-httpsroute-check"><a href="/zh-cn/docs/features/http-https/route/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeatureshttp-httpsroute"><span class="">路由</span></a></label>
+  
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturesstcp-sudp-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturesstcp-sudp-check"/>
+  <label for="m-zh-cndocsfeaturesstcp-sudp-check"><a href="/zh-cn/docs/features/stcp-sudp/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfeaturesstcp-sudp"><span class="">STCP &amp; SUDP</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturesxtcp-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturesxtcp-check"/>
+  <label for="m-zh-cndocsfeaturesxtcp-check"><a href="/zh-cn/docs/features/xtcp/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfeaturesxtcp"><span class="">XTCP</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturestcpmux-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturestcpmux-check"/>
+  <label for="m-zh-cndocsfeaturestcpmux-check"><a href="/zh-cn/docs/features/tcpmux/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfeaturestcpmux"><span class="">TCPMUX</span></a></label>
+  
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-zh-cndocsreference-li">
+  <input type="checkbox" id="m-zh-cndocsreference-check"/>
+  <label for="m-zh-cndocsreference-check"><a href="/zh-cn/docs/reference/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsreference"><span class="">参考</span></a></label>
+  
+  <ul class="ul-2 foldable">
+    <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsreferencecommon-li">
+  <input type="checkbox" id="m-zh-cndocsreferencecommon-check"/>
+  <label for="m-zh-cndocsreferencecommon-check"><a href="/zh-cn/docs/reference/common/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsreferencecommon"><span class="">通用配置</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsreferenceserver-configures-li">
+  <input type="checkbox" id="m-zh-cndocsreferenceserver-configures-check"/>
+  <label for="m-zh-cndocsreferenceserver-configures-check"><a href="/zh-cn/docs/reference/server-configures/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsreferenceserver-configures"><span class="">服务端配置</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsreferenceclient-configures-li">
+  <input type="checkbox" id="m-zh-cndocsreferenceclient-configures-check"/>
+  <label for="m-zh-cndocsreferenceclient-configures-check"><a href="/zh-cn/docs/reference/client-configures/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsreferenceclient-configures"><span class="">客户端配置</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsreferenceproxy-li">
+  <input type="checkbox" id="m-zh-cndocsreferenceproxy-check"/>
+  <label for="m-zh-cndocsreferenceproxy-check"><a href="/zh-cn/docs/reference/proxy/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsreferenceproxy"><span class="">代理配置</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsreferencevisitor-li">
+  <input type="checkbox" id="m-zh-cndocsreferencevisitor-check"/>
+  <label for="m-zh-cndocsreferencevisitor-check"><a href="/zh-cn/docs/reference/visitor/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsreferencevisitor"><span class="">访问者配置</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsreferenceclient-plugin-li">
+  <input type="checkbox" id="m-zh-cndocsreferenceclient-plugin-check"/>
+  <label for="m-zh-cndocsreferenceclient-plugin-check"><a href="/zh-cn/docs/reference/client-plugin/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsreferenceclient-plugin"><span class="">客户端插件配置</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsreferencevisitor-plugin-li">
+  <input type="checkbox" id="m-zh-cndocsreferencevisitor-plugin-check"/>
+  <label for="m-zh-cndocsreferencevisitor-plugin-check"><a href="/zh-cn/docs/reference/visitor-plugin/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsreferencevisitor-plugin"><span class="">访问者插件配置</span></a></label>
+  
+</li>
+  </ul>
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfaq-li">
+  <input type="checkbox" id="m-zh-cndocsfaq-check"/>
+  <label for="m-zh-cndocsfaq-check"><a href="/zh-cn/docs/faq/" class="align-left ps-0  td-sidebar-link td-sidebar-link__section" id="m-zh-cndocsfaq"><span class="">FAQ</span></a></label>
+  
+</li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+</div>
+
+          </aside>
+          <aside class="d-none d-xl-block col-xl-2 td-sidebar-toc d-print-none">
+            <div class="td-page-meta ms-2 pb-1 pt-2 mb-0">
+<a href="https://github.com/gofrp/frp-doc/tree/master/content/zh-cn/docs/Features/common/network/network-websocket.md" class="td-page-meta--view td-page-meta__view" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines fa-fw"></i> 查看页面源码</a>
+  <a href="https://github.com/gofrp/frp-doc/edit/master/content/zh-cn/docs/Features/common/network/network-websocket.md" class="td-page-meta--edit td-page-meta__edit" target="_blank" rel="noopener"><i class="fa-solid fa-pen-to-square fa-fw"></i> 编辑此页</a>
+  <a href="https://github.com/gofrp/frp-doc/new/master/content/zh-cn/docs/Features/common/network?filename=change-me.md&amp;value=---%0Atitle%3A&#43;%22Long&#43;Page&#43;Title%22%0AlinkTitle%3A&#43;%22Short&#43;Nav&#43;Title%22%0Aweight%3A&#43;100%0Adescription%3A&#43;%3E-%0A&#43;&#43;&#43;&#43;&#43;Page&#43;description&#43;for&#43;heading&#43;and&#43;indexes.%0A---%0A%0A%23%23&#43;Heading%0A%0AEdit&#43;this&#43;template&#43;to&#43;create&#43;your&#43;new&#43;page.%0A%0A%2A&#43;Give&#43;it&#43;a&#43;good&#43;name%2C&#43;ending&#43;in&#43;%60.md%60&#43;-&#43;e.g.&#43;%60getting-started.md%60%0A%2A&#43;Edit&#43;the&#43;%22front&#43;matter%22&#43;section&#43;at&#43;the&#43;top&#43;of&#43;the&#43;page&#43;%28weight&#43;controls&#43;how&#43;its&#43;ordered&#43;amongst&#43;other&#43;pages&#43;in&#43;the&#43;same&#43;directory%3B&#43;lowest&#43;number&#43;first%29.%0A%2A&#43;Add&#43;a&#43;good&#43;commit&#43;message&#43;at&#43;the&#43;bottom&#43;of&#43;the&#43;page&#43;%28%3C80&#43;characters%3B&#43;use&#43;the&#43;extended&#43;description&#43;field&#43;for&#43;more&#43;detail%29.%0A%2A&#43;Create&#43;a&#43;new&#43;branch&#43;so&#43;you&#43;can&#43;preview&#43;your&#43;new&#43;file&#43;and&#43;request&#43;a&#43;review&#43;via&#43;Pull&#43;Request.%0A" class="td-page-meta--child td-page-meta__child" target="_blank" rel="noopener"><i class="fa-solid fa-pen-to-square fa-fw"></i> 添加子页面</a>
+  <a href="https://github.com/gofrp/frp-doc/issues/new?title=WebSocket%20%e4%b8%8e%20WSS%20%e4%bc%a0%e8%be%93" class="td-page-meta--issue td-page-meta__issue" target="_blank" rel="noopener"><i class="fa-solid fa-list-check fa-fw"></i> 提交文档问题</a>
+  <a href="https://github.com/fatedier/frp/issues/new" class="td-page-meta--project td-page-meta__project-issue" target="_blank" rel="noopener"><i class="fa-solid fa-list-check fa-fw"></i> 提交项目问题</a>
+  
+</div>
+
+            <div class="td-toc"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#websocket-与-wss-的区别"><code>websocket</code> 与 <code>wss</code> 的区别</a></li>
+    <li><a href="#明文-websocket-配置直连模式">明文 <code>websocket</code> 配置（直连模式）</a></li>
+    <li><a href="#wss-配置配合-tls-终止反向代理"><code>wss</code> 配置（配合 TLS 终止反向代理）</a>
+      <ul>
+        <li><a href="#1-服务端配置frpstoml">1. 服务端配置（<code>frps.toml</code>）</a></li>
+        <li><a href="#2-反向代理配置">2. 反向代理配置</a></li>
+        <li><a href="#3-客户端配置frpctoml">3. 客户端配置（<code>frpc.toml</code>）</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见错误排查">常见错误排查</a>
+      <ul>
+        <li><a href="#connect-to-server-error-unexpected-eof"><code>connect to server error: unexpected EOF</code></a></li>
+        <li><a href="#frps-日志报-non-tls-connection-received-on-a-tlsonly-server"><code>frps</code> 日志报 <code>non-TLS connection received on a TlsOnly server</code></a></li>
+        <li><a href="#反向代理返回-400404-或-502">反向代理返回 <code>400</code>、<code>404</code> 或 <code>502</code></a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+
+            
+	
+          </aside>
+          <main class="col-12 col-md-9 col-xl-8 ps-md-5" role="main">
+            
+  
+
+            <nav aria-label="breadcrumb" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+  <li class="breadcrumb-item">
+    <a href="/zh-cn/docs/">文档</a></li>
+  <li class="breadcrumb-item">
+    <a href="/zh-cn/docs/features/">功能特性</a></li>
+  <li class="breadcrumb-item">
+    <a href="/zh-cn/docs/features/common/">通用功能</a></li>
+  <li class="breadcrumb-item">
+    <a href="/zh-cn/docs/features/common/network/">通信安全及优化</a></li>
+  <li class="breadcrumb-item active" aria-current="page">
+    WebSocket 与 WSS 传输</li>
+  </ol>
+</nav>
+            
+<div class="td-content">
+	<h1>WebSocket 与 WSS 传输</h1>
+	
+	<header class="article-meta">
+		
+  </header>
+	<p>frp 支持将 <code>frpc</code> 与 <code>frps</code> 之间的底层通信封装在 WebSocket（<code>websocket</code>）或 WebSocket Secure（<code>wss</code>）协议中。这在中间网络或防火墙仅放行 HTTP/HTTPS 流量，或者需要将 <code>frps</code> 隐藏在反向代理、CDN 的 <code>443</code> 端口之后时非常实用。</p>
+<h2 id="websocket-与-wss-的区别"><code>websocket</code> 与 <code>wss</code> 的区别</h2>
+<p>两种协议都会通过固定的 HTTP 升级路径 <code>/~!frp</code> 将 frp 隧道流量封装在 WebSocket 二进制帧中，但两者的 TLS 处理层级不同：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">协议</th>
+<th style="text-align:left">外层连接方式</th>
+<th style="text-align:left">直连 <code>frps</code> <code>bindPort</code></th>
+<th style="text-align:left">典型适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>websocket</code></td>
+<td style="text-align:left">明文 HTTP WebSocket 升级（<code>ws://</code>）</td>
+<td style="text-align:left">支持</td>
+<td style="text-align:left">直接连接 <code>frps</code> 的 <code>bindPort</code>（或经由普通 HTTP 反代转发）。当 <code>transport.tls.enable = true</code>（默认开启）时，frp 会在 WebSocket 隧道内部建立自身的 TLS 加密层。</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>wss</code></td>
+<td style="text-align:left">先建立标准外层 TLS，再发起 WebSocket 升级（<code>wss://</code>）</td>
+<td style="text-align:left"><strong>不支持</strong></td>
+<td style="text-align:left">经由终止 TLS 的反向代理（如 Nginx、Caddy）或 CDN 接入。<code>frps</code> 不会在 <code>bindPort</code> 上解开 <code>wss</code> 的外层 TLS。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <code>frpc</code> 端，当配置 <code>transport.protocol = &quot;wss&quot;</code> 时，客户端会强制启用外层 TLS（无论 <code>transport.tls.enable</code> 如何设置），先与对端完成标准 TLS 握手，再在该 TLS 连接内部发送 <code>GET /~!frp</code> 的 WebSocket 升级请求，且不会在 WebSocket 流内部再叠加第二层 frp TLS 握手。</p>
+<p>在服务端，<code>frps</code> 在 <code>bindPort</code> 上仅识别明文的 <code>GET /~!frp</code> HTTP WebSocket 升级请求，<strong>不会</strong>为 <code>wss</code> 解开外层 TLS。因此，如果要使用 <code>wss</code>，必须在 <code>frps</code> 前面部署一个负责 TLS 终止（TLS Termination）的反向代理，由反代解开 TLS 后将明文 WebSocket 升级请求转发到 <code>frps</code> 的 <code>bindPort</code>，并将 <code>frpc</code> 指向该反向代理。</p>
+<h2 id="明文-websocket-配置直连模式">明文 <code>websocket</code> 配置（直连模式）</h2>
+<p>如果不经过外部 TLS 反向代理、由 <code>frpc</code> 直接连接 <code>frps</code>，请使用 <code>transport.protocol = &quot;websocket&quot;</code>：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frps.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">bindPort</span> <span class="p">=</span> <span class="mi">7000</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverAddr</span> <span class="p">=</span> <span class="s2">&#34;x.x.x.x&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverPort</span> <span class="p">=</span> <span class="mi">7000</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">protocol</span> <span class="p">=</span> <span class="s2">&#34;websocket&#34;</span>
+</span></span></code></pre></div><p>由于 <code>transport.tls.enable</code> 自 v0.50.0 起默认为 <code>true</code>，即使外层采用明文 WebSocket 握手，<code>frpc</code> 与 <code>frps</code> 仍会在 WebSocket 隧道内部通过 frp 内置的 TLS 对通信内容进行加密。</p>
+<h2 id="wss-配置配合-tls-终止反向代理"><code>wss</code> 配置（配合 TLS 终止反向代理）</h2>
+<p>使用 <code>wss</code> 时，完整的通信链路为：</p>
+<p><code>frpc (wss: TLS + WebSocket)</code> -&gt; <code>反向代理（在 443 等端口终止 TLS）</code> -&gt; <code>frps（在 bindPort 接收明文 WebSocket，如 127.0.0.1:7000）</code></p>
+<h3 id="1-服务端配置frpstoml">1. 服务端配置（<code>frps.toml</code>）</h3>
+<p>保持 <code>frps</code> 在 <code>bindPort</code> 上接收明文连接。如果 <code>frps</code> 仅接收本机反向代理转发过来的连接，可以将 <code>bindAddr</code> 绑定为 <code>127.0.0.1</code>：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frps.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">bindAddr</span> <span class="p">=</span> <span class="s2">&#34;127.0.0.1&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">bindPort</span> <span class="p">=</span> <span class="mi">7000</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">method</span> <span class="p">=</span> <span class="s2">&#34;token&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">token</span> <span class="p">=</span> <span class="s2">&#34;your-token&#34;</span>
+</span></span></code></pre></div><p><strong>重要提示：不要在 <code>frps.toml</code> 中开启 <code>transport.tls.force = true</code></strong>（也不要在 <code>frps.toml</code> 中配置 <code>transport.tls.trustedCaFile</code>，否则默认会自动开启 <code>transport.tls.force = true</code>）。在 <code>wss</code> 模式下，外层 TLS 已在反向代理处终止，而 <code>frpc</code> 不会在 WebSocket 流内部再次发起内层 TLS 握手；若开启 <code>transport.tls.force = true</code>，<code>frps</code> 会因检测到 WebSocket 内部为非 TLS 流量而拒绝连接。</p>
+<h3 id="2-反向代理配置">2. 反向代理配置</h3>
+<p><code>frpc</code> 固定向 <code>/~!frp</code> 路径发起 WebSocket 升级请求。请在反向代理上完成 TLS 终止，并将 <code>/~!frp</code> 原样（不要重写或剥离路径）通过 HTTP/1.1 WebSocket 升级转发到 <code>frps</code> 的 <code>bindPort</code>。</p>
+<h4 id="nginx-配置示例">Nginx 配置示例</h4>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-nginx" data-lang="nginx"><span class="line"><span class="cl"><span class="k">server</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kn">listen</span> <span class="mi">443</span> <span class="s">ssl</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kn">server_name</span> <span class="s">frp.example.com</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="kn">ssl_certificate</span>     <span class="s">/etc/nginx/certs/fullchain.pem</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kn">ssl_certificate_key</span> <span class="s">/etc/nginx/certs/privkey.pem</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="kn">location</span> <span class="s">/~!frp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kn">proxy_pass</span> <span class="s">http://127.0.0.1:7000</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="kn">proxy_http_version</span> <span class="mi">1</span><span class="s">.1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="kn">proxy_set_header</span> <span class="s">Upgrade</span> <span class="nv">$http_upgrade</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="kn">proxy_set_header</span> <span class="s">Connection</span> <span class="s">&#34;upgrade&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="kn">proxy_set_header</span> <span class="s">Host</span> <span class="nv">$host</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="kn">proxy_read_timeout</span> <span class="s">3600s</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="kn">proxy_send_timeout</span> <span class="s">3600s</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Nginx 配置要点：</p>
+<ul>
+<li>必须同时配置 <code>proxy_http_version 1.1;</code> 以及 <code>Upgrade</code>、<code>Connection</code> 请求头，才能正确转发 WebSocket 升级握手。</li>
+<li><code>proxy_pass</code> 末尾<strong>不要</strong>加斜杠 <code>/</code>（例如不要写成 <code>http://127.0.0.1:7000/</code>），否则 Nginx 会剥离 <code>/~!frp</code> 前缀，导致 <code>frps</code> 无法匹配 WebSocket 监听器。</li>
+<li>建议适当调大 <code>proxy_read_timeout</code> 和 <code>proxy_send_timeout</code>，避免长连接隧道在空闲时被 Nginx 提前断开。</li>
+</ul>
+<h4 id="caddy-配置示例">Caddy 配置示例</h4>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-caddyfile" data-lang="caddyfile"><span class="line"><span class="cl"><span class="gh">frp.example.com</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">handle</span> <span class="nd">/~!frp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">reverse_proxy</span> <span class="n">127.0.0.1</span><span class="p">:</span><span class="mi">7000</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Caddy 会自动完成 TLS 终止，且其 <code>reverse_proxy</code> 默认使用 HTTP/1.1 向上游明文端口转发，自动透传 WebSocket 所需的 <code>Upgrade</code> 和 <code>Connection</code> 头，并保留 <code>/~!frp</code> 路径。</p>
+<h3 id="3-客户端配置frpctoml">3. 客户端配置（<code>frpc.toml</code>）</h3>
+<p>在 <code>frpc.toml</code> 中将 <code>serverAddr</code> 和 <code>serverPort</code> 指向反向代理的地址和 HTTPS 端口，并设置 <code>transport.protocol = &quot;wss&quot;</code>：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverAddr</span> <span class="p">=</span> <span class="s2">&#34;frp.example.com&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverPort</span> <span class="p">=</span> <span class="mi">443</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">protocol</span> <span class="p">=</span> <span class="s2">&#34;wss&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">method</span> <span class="p">=</span> <span class="s2">&#34;token&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">token</span> <span class="p">=</span> <span class="s2">&#34;your-token&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 校验反向代理的 TLS 证书</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">trustedCaFile</span> <span class="p">=</span> <span class="s2">&#34;/etc/ssl/certs/ca-certificates.crt&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">proxies</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;ssh&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">type</span> <span class="p">=</span> <span class="s2">&#34;tcp&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">localIP</span> <span class="p">=</span> <span class="s2">&#34;127.0.0.1&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">localPort</span> <span class="p">=</span> <span class="mi">22</span>
+</span></span><span class="line"><span class="cl"><span class="nx">remotePort</span> <span class="p">=</span> <span class="mi">6000</span>
+</span></span></code></pre></div><h4 id="tls-证书校验与-servername-说明">TLS 证书校验与 <code>serverName</code> 说明</h4>
+<ul>
+<li><strong><code>transport.tls.trustedCaFile</code></strong>：默认情况下，若未配置信任源，<code>frpc</code> 不会校验证书合法性。如需校验反向代理的 TLS 证书，请将 <code>transport.tls.trustedCaFile</code> 指向签发该证书的 CA 文件路径（若反代使用 Let&rsquo;s Encrypt 等公共 CA，可指向系统根证书包如 <code>/etc/ssl/certs/ca-certificates.crt</code>；若使用自签 CA，则指向自定义的 <code>ca.crt</code>；在 v0.72.0 及以上版本中，也可设置 <code>transport.tls.useSystemCa = true</code> 直接使用系统根证书库）。</li>
+<li><strong><code>transport.tls.serverName</code></strong>：同时决定外层 TLS 握手的 SNI / 证书校验域名，以及 <code>wss</code> 升级请求中的 HTTP <code>Host</code> 头（<code>wss://&lt;serverName&gt;/~!frp</code>），默认与 <code>serverAddr</code> 一致。如果 <code>serverAddr</code> 填写的是 IP 地址（或与反向代理虚拟主机及证书域名不一致），必须显式设置 <code>transport.tls.serverName</code>：</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frpc.toml</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverAddr</span> <span class="p">=</span> <span class="s2">&#34;203.0.113.10&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">serverPort</span> <span class="p">=</span> <span class="mi">443</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">protocol</span> <span class="p">=</span> <span class="s2">&#34;wss&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">serverName</span> <span class="p">=</span> <span class="s2">&#34;frp.example.com&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">transport</span><span class="p">.</span><span class="nx">tls</span><span class="p">.</span><span class="nx">trustedCaFile</span> <span class="p">=</span> <span class="s2">&#34;/etc/ssl/certs/ca-certificates.crt&#34;</span>
+</span></span></code></pre></div><h2 id="常见错误排查">常见错误排查</h2>
+<h3 id="connect-to-server-error-unexpected-eof"><code>connect to server error: unexpected EOF</code></h3>
+<p>当 <code>frpc.toml</code> 中设置了 <code>transport.protocol = &quot;wss&quot;</code>，但 <code>serverAddr</code> 和 <code>serverPort</code> <strong>直接指向了 <code>frps</code> 的 <code>bindPort</code></strong> 时，通常会出现该报错：</p>
+<ul>
+<li><code>frpc</code> 首先发送外层 TLS ClientHello（首字节 <code>0x16</code>），因此 <code>frps</code> 在 <code>bindPort</code> 上的多路复用器无法匹配明文的 <code>GET /~!frp</code> 前缀，会将该连接交给普通的 frp TCP 监听器处理。</li>
+<li><code>frps</code> 完成 TLS 握手后期望读取二进制的 yamux/frp 协议帧，却收到了 HTTP 的 <code>GET /~!frp</code> 升级请求，随即直接关闭连接，导致 <code>frpc</code> 报 <code>unexpected EOF</code>。</li>
+</ul>
+<p><strong>解决方法</strong>：如果直接连接 <code>frps</code> 的 <code>bindPort</code>，请改用 <code>transport.protocol = &quot;websocket&quot;</code>；如果必须使用 <code>wss</code>，请在 <code>frps</code> 前置 TLS 终止反向代理，并将 <code>frpc</code> 指向反向代理的 HTTPS 端口。</p>
+<h3 id="frps-日志报-non-tls-connection-received-on-a-tlsonly-server"><code>frps</code> 日志报 <code>non-TLS connection received on a TlsOnly server</code></h3>
+<p>这是因为在反向代理后面的 <code>frps.toml</code> 中配置了 <code>transport.tls.force = true</code>（或配置了 <code>transport.tls.trustedCaFile</code>）。请移除 <code>frps.toml</code> 中的 <code>transport.tls.force = true</code>（如需双向证书认证，请改在反向代理层校验客户端证书）。</p>
+<h3 id="反向代理返回-400404-或-502">反向代理返回 <code>400</code>、<code>404</code> 或 <code>502</code></h3>
+<ul>
+<li>检查反向代理是否正确开启了 HTTP/1.1 WebSocket 升级头（<code>proxy_http_version 1.1</code>、<code>Upgrade</code>、<code>Connection</code>）。</li>
+<li>确认反向代理转发到 <code>frps</code> <code>bindPort</code> 时保留了 <code>/~!frp</code> 路径（例如检查 Nginx 的 <code>proxy_pass</code> 是否误加了末尾的 <code>/</code>）。</li>
+<li>若 <code>frpc</code> 通过 IP 连接按域名分流的反向代理虚拟主机，请确认已在 <code>frpc.toml</code> 中配置 <code>transport.tls.serverName</code> 为对应域名。</li>
+</ul>
+
+	<div class="td-page-meta__lastmod">
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/44ae329dc3d2e7e276da633174211a3df34a4b87">docs: add WebSocket and WSS transport setup guide (#113) (44ae329)</a>
+</div>
+
+</div>
+
+
+          </main>
+        </div>
+      </div>
+      <footer class="td-footer row d-print-none">
+  <div class="container-fluid">
+    <div class="row mx-md-2">
+      <div class="td-footer__left col-6 col-sm-4 order-sm-1">
+        
+      </div><div class="td-footer__right col-6 col-sm-4 order-sm-3">
+        <ul class="td-footer__links-list">
+  
+  <li class="td-footer__links-item" data-bs-toggle="tooltip" title="GitHub" aria-label="GitHub">
+    <a target="_blank" rel="noopener" href="https://github.com/fatedier/frp" aria-label="GitHub">
+      <i class="fab fa-github"></i>
+    </a>
+  </li>
+  
+</ul>
+
+      </div><div class="td-footer__center col-12 col-sm-4 py-2 order-sm-2">
+        <span class="td-footer__copyright">&copy;
+    2026
+    <span class="td-footer__authors">The frp Authors</span></span><span class="td-footer__all_rights_reserved">保留所有权利</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <script src="/js/main.min.f72d00502781aaf278a14088eb2356b1ba2a05ad698a0c43fe86314d74ceab56.js" integrity="sha256-9y0AUCeBqvJ4oUCI6yNWsboqBa1pigxD/oYxTXTOq1Y=" crossorigin="anonymous"></script>
+<script defer src="/js/click-to-copy.min.73478a7d4807698aed7e355eb23f9890ca18fea3158604c8471746d046702bad.js" integrity="sha256-c0eKfUgHaYrtfjVesj&#43;YkMoY/qMVhgTIRxdG0EZwK60=" crossorigin="anonymous"></script>
+<script src='/js/tabpane-persist.js'></script>
+
+  </body>
+</html>

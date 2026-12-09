@@ -64,6 +64,13 @@
       <description>Since all clients share one frps HTTP service port, anyone who knows your domain name and URL can access your services deployed in the intranet. However, in some scenarios, you need to ensure that only limited users can access.&#xA;frp supports protecting your web services through HTTP Basic Auth, requiring users to access your services through username and password.&#xA;This feature is currently limited to HTTP type proxies and requires adding username and password settings in frpc&amp;rsquo;s proxy configuration.</description>
     </item>
     <item>
+      <title>WebSocket and WSS Transport</title>
+      <link>/en/docs/features/common/network/network-websocket/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/en/docs/features/common/network/network-websocket/</guid>
+      <description>frp supports encapsulating communication between frpc and frps over WebSocket (websocket) or WebSocket Secure (wss), which is useful when network intermediaries or firewalls only allow HTTP/HTTPS traffic, or when placing frps behind a reverse proxy or CDN on port 443.&#xA;Difference Between websocket and wss Both protocols encapsulate the frp tunnel in WebSocket binary frames using the HTTP upgrade path /~!frp, but they handle TLS at different layers:&#xA;Protocol Outer Connection Direct to frps bindPort Typical Use Case websocket Plain HTTP WebSocket upgrade (ws://) Supported Connecting directly to frps bindPort (or via a plain HTTP proxy).</description>
+    </item>
+    <item>
       <title>Custom Subdomain</title>
       <link>/en/docs/features/http-https/subdomain/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>

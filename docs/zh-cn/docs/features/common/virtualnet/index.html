@@ -38,7 +38,7 @@
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-10-21T16:14:10+08:00">
+    <meta property="article:modified_time" content="2026-12-09T21:50:47+08:00">
 
   <meta itemprop="name" content="虚拟网络 (VirtualNet)">
   <meta itemprop="description" content="Alpha feature, added in v0.62.0
@@ -48,7 +48,7 @@
 在不同客户端之间建立 IP 层级的网络连接，不需要为每个服务单独配置端口转发 使应用程序无需感知 frp 的存在，直接通过 IP 访问远程服务 建立类似 VPN 的连接，但由 frp 负责管理 使用要求 使用 VirtualNet 功能需要满足以下条件：
 权限要求：创建 TUN 接口需要 root/管理员权限 平台支持：目前仅支持 Linux 和 macOS 平台 特性门控：需要通过配置 featureGates = { VirtualNet = true } 显式启用 地址分配：每个端点必须配置唯一的 IP 地址/CIDR 配置方法 启用 VirtualNet 由于 VirtualNet 是 Alpha 特性，需要在配置中显式启用：
 # frpc.toml featureGates = { VirtualNet = true } 服务端配置 首先，为 frpc 配置虚拟网络地址：">
-  <meta itemprop="dateModified" content="2026-10-21T16:14:10+08:00">
+  <meta itemprop="dateModified" content="2026-12-09T21:50:47+08:00">
   <meta itemprop="wordCount" content="209">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="虚拟网络 (VirtualNet)">
@@ -178,7 +178,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.0fddacff3ab760f46531c09fa86acc91.json"
+    data-offline-search-index-json-src="/offline-search-index.588e25d3ad78c562feb806c762da68ae.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -202,7 +202,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.0fddacff3ab760f46531c09fa86acc91.json"
+    data-offline-search-index-json-src="/offline-search-index.588e25d3ad78c562feb806c762da68ae.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -327,6 +327,10 @@ var _hmt = _hmt || [];
 </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonnetworknetwork-tls-li">
   <input type="checkbox" id="m-zh-cndocsfeaturescommonnetworknetwork-tls-check"/>
   <label for="m-zh-cndocsfeaturescommonnetworknetwork-tls-check"><a href="/zh-cn/docs/features/common/network/network-tls/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonnetworknetwork-tls"><span class="">自定义 TLS 协议加密</span></a></label>
+  
+</li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-zh-cndocsfeaturescommonnetworknetwork-websocket-li">
+  <input type="checkbox" id="m-zh-cndocsfeaturescommonnetworknetwork-websocket-check"/>
+  <label for="m-zh-cndocsfeaturescommonnetworknetwork-websocket-check"><a href="/zh-cn/docs/features/common/network/network-websocket/" class="align-left ps-0  td-sidebar-link td-sidebar-link__page" id="m-zh-cndocsfeaturescommonnetworknetwork-websocket"><span class="">WebSocket 与 WSS 传输</span></a></label>
   
 </li>
   </ul>
@@ -584,7 +588,7 @@ var _hmt = _hmt || [];
 </ol>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 October 21, 2026: <a href="https://github.com/gofrp/frp-doc/commit/996bdf8cfb02879a04761fcabb5884b9818824ca">Update client-configures.md (#112) (996bdf8)</a>
+  最后修改 December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/44ae329dc3d2e7e276da633174211a3df34a4b87">docs: add WebSocket and WSS transport setup guide (#113) (44ae329)</a>
 </div>
 
 </div>

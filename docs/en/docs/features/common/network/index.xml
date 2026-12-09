@@ -21,5 +21,12 @@
       <guid>/en/docs/features/common/network/network-tls/</guid>
       <description>transport.useEncryption and STCP functions can effectively prevent traffic content from being stolen during communication, but cannot determine whether the other party&amp;rsquo;s identity is legitimate, posing a risk of man-in-the-middle attacks. For this reason, frp supports traffic encryption between frpc and frps through TLS protocol, and supports client or server unidirectional verification, bidirectional verification, and other functions.&#xA;When transport.tls.force = true in frps.toml, it means the server only accepts TLS connection clients, which is also a prerequisite for frps to verify frpc identity.</description>
     </item>
+    <item>
+      <title>WebSocket and WSS Transport</title>
+      <link>/en/docs/features/common/network/network-websocket/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/en/docs/features/common/network/network-websocket/</guid>
+      <description>frp supports encapsulating communication between frpc and frps over WebSocket (websocket) or WebSocket Secure (wss), which is useful when network intermediaries or firewalls only allow HTTP/HTTPS traffic, or when placing frps behind a reverse proxy or CDN on port 443.&#xA;Difference Between websocket and wss Both protocols encapsulate the frp tunnel in WebSocket binary frames using the HTTP upgrade path /~!frp, but they handle TLS at different layers:&#xA;Protocol Outer Connection Direct to frps bindPort Typical Use Case websocket Plain HTTP WebSocket upgrade (ws://) Supported Connecting directly to frps bindPort (or via a plain HTTP proxy).</description>
+    </item>
   </channel>
 </rss>
