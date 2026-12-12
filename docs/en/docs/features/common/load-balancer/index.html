@@ -30,13 +30,13 @@ Currently supported proxy types include: tcp, http, https, tcpmux.
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:35:28+08:00">
 
   <meta itemprop="name" content="Load Balancing and Health Check">
   <meta itemprop="description" content="Load Balancing You can add multiple proxies of the same type to the same group to implement load balancing capabilities.
 Currently supported proxy types include: tcp, http, https, tcpmux.
 # frpc.toml [[proxies]] name = &#34;test1&#34; type = &#34;tcp&#34; localPort = 8080 remotePort = 80 loadBalancer.group = &#34;web&#34; loadBalancer.groupKey = &#34;123&#34; [[proxies]] name = &#34;test2&#34; type = &#34;tcp&#34; localPort = 8081 remotePort = 80 loadBalancer.group = &#34;web&#34; loadBalancer.groupKey = &#34;123&#34; When users connect to port 80 of the frps server, frps will randomly distribute received user connections to one of the surviving proxies.">
-  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
+  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
   <meta itemprop="wordCount" content="371">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Load Balancing and Health Check">
@@ -162,7 +162,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
+    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -186,7 +186,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
+    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -547,7 +547,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">healthCheck</span><span class="p">.</span><span class="nx">intervalSeconds</span> <span class="p">=</span> <span class="mi">10</span>
 </span></span></code></pre></div>
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
+  Last modified December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
 </div>
 
 </div>

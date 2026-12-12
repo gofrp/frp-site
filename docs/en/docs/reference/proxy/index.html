@@ -27,12 +27,12 @@
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-09T22:38:08+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:35:28+08:00">
 
   <meta itemprop="name" content="Proxy Configuration">
   <meta itemprop="description" content="Detailed configuration description for frp proxies.">
-  <meta itemprop="dateModified" content="2026-12-09T22:38:08+08:00">
-  <meta itemprop="wordCount" content="912">
+  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
+  <meta itemprop="wordCount" content="924">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Proxy Configuration">
   <meta name="twitter:description" content="Detailed configuration description for frp proxies.">
@@ -155,7 +155,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
+    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -179,7 +179,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.fc45a1afd13a4c5dbff7b4cb7ad37cc8.json"
+    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -902,13 +902,13 @@ var _hmt = _hmt || [];
 <tr>
 <td style="text-align:left">httpUser</td>
 <td style="text-align:left">string</td>
-<td style="text-align:left">Username. If this parameter is configured, correct identity information needs to be attached via Proxy-Authorization when establishing connection through HTTP CONNECT.</td>
+<td style="text-align:left">Username for HTTP CONNECT proxy authentication. Setting either httpUser or httpPassword enables Proxy-Authorization checking.</td>
 <td style="text-align:left">No</td>
 </tr>
 <tr>
 <td style="text-align:left">httpPassword</td>
 <td style="text-align:left">string</td>
-<td style="text-align:left">Password.</td>
+<td style="text-align:left">Password for HTTP CONNECT proxy authentication. Setting either httpUser or httpPassword enables Proxy-Authorization checking; password-only checking is enforced since v0.72.1.</td>
 <td style="text-align:left">No</td>
 </tr>
 <tr>
@@ -1026,7 +1026,7 @@ var _hmt = _hmt || [];
 </table>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 9, 2026: <a href="https://github.com/gofrp/frp-doc/commit/7fd04e833a6ee9b8573c7505b52722686881b44f">docs: sync documentation for frp v0.69.0 through v0.72.0 (#115) (7fd04e8)</a>
+  Last modified December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
 </div>
 
 </div>
