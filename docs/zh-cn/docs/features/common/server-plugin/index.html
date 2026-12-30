@@ -26,10 +26,11 @@ RPC 请求 服务端插件接收到操作请求后，可以给出三种回应。
 Request
 POST /handler?version=0.1.0&amp;op=Login { &#34;content&#34;: { ... // 具体的操作信息 } } 请求 Header X-Frp-Reqid: 用于追踪请求 Response
 非 200 的返回都认为是请求异常。
+自 v0.73.0 起，成功的插件响应（200 OK）大小不得超过 4 MiB，包含替换后的内容。
 拒绝执行操作
 { &#34;reject&#34;: true, &#34;reject_reason&#34;: &#34;invalid user&#34; } 允许且内容不需要变动
 { &#34;reject&#34;: false, &#34;unchange&#34;: true } 允许且需要替换操作内容
-{ &#34;unchange&#34;: false, &#34;content&#34;: { ... // 替换后的操作信息，格式必须和请求时的一致 } } 操作类型 目前插件支持管理的操作类型有 Login、NewProxy、CloseProxy、Ping、NewWorkConn 和 NewUserConn。">
+{ &#34;unchange&#34;: false, &#34;content&#34;: { .">
 <meta property="og:url" content="/zh-cn/docs/features/common/server-plugin/">
   <meta property="og:site_name" content="frp">
   <meta property="og:title" content="服务端插件">
@@ -41,14 +42,15 @@ RPC 请求 服务端插件接收到操作请求后，可以给出三种回应。
 Request
 POST /handler?version=0.1.0&amp;op=Login { &#34;content&#34;: { ... // 具体的操作信息 } } 请求 Header X-Frp-Reqid: 用于追踪请求 Response
 非 200 的返回都认为是请求异常。
+自 v0.73.0 起，成功的插件响应（200 OK）大小不得超过 4 MiB，包含替换后的内容。
 拒绝执行操作
 { &#34;reject&#34;: true, &#34;reject_reason&#34;: &#34;invalid user&#34; } 允许且内容不需要变动
 { &#34;reject&#34;: false, &#34;unchange&#34;: true } 允许且需要替换操作内容
-{ &#34;unchange&#34;: false, &#34;content&#34;: { ... // 替换后的操作信息，格式必须和请求时的一致 } } 操作类型 目前插件支持管理的操作类型有 Login、NewProxy、CloseProxy、Ping、NewWorkConn 和 NewUserConn。">
+{ &#34;unchange&#34;: false, &#34;content&#34;: { .">
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-12T10:35:28+08:00">
+    <meta property="article:modified_time" content="2026-12-30T13:07:03+08:00">
 
   <meta itemprop="name" content="服务端插件">
   <meta itemprop="description" content="frp 服务端插件的作用是在不侵入自身代码的前提下，扩展 frp 服务端的能力。
@@ -59,12 +61,13 @@ RPC 请求 服务端插件接收到操作请求后，可以给出三种回应。
 Request
 POST /handler?version=0.1.0&amp;op=Login { &#34;content&#34;: { ... // 具体的操作信息 } } 请求 Header X-Frp-Reqid: 用于追踪请求 Response
 非 200 的返回都认为是请求异常。
+自 v0.73.0 起，成功的插件响应（200 OK）大小不得超过 4 MiB，包含替换后的内容。
 拒绝执行操作
 { &#34;reject&#34;: true, &#34;reject_reason&#34;: &#34;invalid user&#34; } 允许且内容不需要变动
 { &#34;reject&#34;: false, &#34;unchange&#34;: true } 允许且需要替换操作内容
-{ &#34;unchange&#34;: false, &#34;content&#34;: { ... // 替换后的操作信息，格式必须和请求时的一致 } } 操作类型 目前插件支持管理的操作类型有 Login、NewProxy、CloseProxy、Ping、NewWorkConn 和 NewUserConn。">
-  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
-  <meta itemprop="wordCount" content="370">
+{ &#34;unchange&#34;: false, &#34;content&#34;: { .">
+  <meta itemprop="dateModified" content="2026-12-30T13:07:03+08:00">
+  <meta itemprop="wordCount" content="388">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="服务端插件">
   <meta name="twitter:description" content="frp 服务端插件的作用是在不侵入自身代码的前提下，扩展 frp 服务端的能力。
@@ -75,10 +78,11 @@ RPC 请求 服务端插件接收到操作请求后，可以给出三种回应。
 Request
 POST /handler?version=0.1.0&amp;op=Login { &#34;content&#34;: { ... // 具体的操作信息 } } 请求 Header X-Frp-Reqid: 用于追踪请求 Response
 非 200 的返回都认为是请求异常。
+自 v0.73.0 起，成功的插件响应（200 OK）大小不得超过 4 MiB，包含替换后的内容。
 拒绝执行操作
 { &#34;reject&#34;: true, &#34;reject_reason&#34;: &#34;invalid user&#34; } 允许且内容不需要变动
 { &#34;reject&#34;: false, &#34;unchange&#34;: true } 允许且需要替换操作内容
-{ &#34;unchange&#34;: false, &#34;content&#34;: { ... // 替换后的操作信息，格式必须和请求时的一致 } } 操作类型 目前插件支持管理的操作类型有 Login、NewProxy、CloseProxy、Ping、NewWorkConn 和 NewUserConn。">
+{ &#34;unchange&#34;: false, &#34;content&#34;: { .">
 
 
 
@@ -198,7 +202,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -222,7 +226,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -559,6 +563,7 @@ var _hmt = _hmt || [];
 X-Frp-Reqid: 用于追踪请求
 </code></pre><p>Response</p>
 <p>非 200 的返回都认为是请求异常。</p>
+<p>自 v0.73.0 起，成功的插件响应（<code>200 OK</code>）大小不得超过 4 MiB，包含替换后的内容。</p>
 <p>拒绝执行操作</p>
 <pre tabindex="0"><code>{
     &#34;reject&#34;: true,
@@ -696,6 +701,7 @@ X-Frp-Reqid: 用于追踪请求
 </span></span><span class="line"><span class="cl"><span class="nx">addr</span> <span class="p">=</span> <span class="s2">&#34;127.0.0.1:9000&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">path</span> <span class="p">=</span> <span class="s2">&#34;/handler&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">ops</span> <span class="p">=</span> <span class="p">[</span><span class="s2">&#34;Login&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">timeoutSeconds</span> <span class="p">=</span> <span class="mi">30</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">httpPlugins</span><span class="p">]]</span>
 </span></span><span class="line"><span class="cl"><span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;port-manager&#34;</span>
@@ -706,7 +712,8 @@ X-Frp-Reqid: 用于追踪请求
 <li>addr: 插件监听的网络地址，支持 HTTP 和 HTTPS，默认为 HTTP。</li>
 <li>path: 插件监听的请求路径。</li>
 <li>ops: 插件需要处理的操作列表，多个 op 以英文逗号分隔。</li>
-<li>tls_verify: 如果是 HTTPS 协议，支持忽略 TLS 身份验证。</li>
+<li>tlsVerify: 使用 HTTPS 协议时，设为 <code>true</code> 以校验插件的 TLS 证书，默认为 <code>false</code>。</li>
+<li>timeoutSeconds: 单次请求超时时间（秒），包含读取响应体（v0.73.0 新增）。省略或设为 <code>0</code> 时默认为 <code>30</code>；负数无效。</li>
 </ul>
 <h2 id="元数据">元数据</h2>
 <p>为了减少 frps 的代码修改，同时提高管理插件的扩展能力，在 frpc 的配置文件中引入自定义元数据的概念。元数据会在调用 RPC 请求时发送给插件。</p>
@@ -727,7 +734,7 @@ remotePort = 6000
 metadatas.id = &#34;123&#34;
 </code></pre>
 	<div class="td-page-meta__lastmod">
-  最后修改 December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
+  最后修改 December 30, 2026: <a href="https://github.com/gofrp/frp-doc/commit/4e44002a076a1cba2fb8f4ef351384285b020216">docs: sync documentation for frp v0.73.0 (#117) (4e44002)</a>
 </div>
 
 </div>

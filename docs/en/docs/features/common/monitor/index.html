@@ -21,32 +21,32 @@
 <meta name="description" content="frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.
 Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.
 Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.
-Metrics Server (Recommended) Added in v0.">
+Starting in v0.">
 <meta property="og:url" content="/en/docs/features/common/monitor/">
   <meta property="og:site_name" content="frp">
   <meta property="og:title" content="Monitoring">
   <meta property="og:description" content="frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.
 Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.
 Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.
-Metrics Server (Recommended) Added in v0.">
+Starting in v0.">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-12T10:35:28+08:00">
+    <meta property="article:modified_time" content="2026-12-30T13:07:03+08:00">
 
   <meta itemprop="name" content="Monitoring">
   <meta itemprop="description" content="frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.
 Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.
 Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.
-Metrics Server (Recommended) Added in v0.">
-  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
-  <meta itemprop="wordCount" content="364">
+Starting in v0.">
+  <meta itemprop="dateModified" content="2026-12-30T13:07:03+08:00">
+  <meta itemprop="wordCount" content="476">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Monitoring">
   <meta name="twitter:description" content="frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.
 Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.
 Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.
-Metrics Server (Recommended) Added in v0.">
+Starting in v0.">
 
 
 
@@ -166,7 +166,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -190,7 +190,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -496,6 +496,7 @@ var _hmt = _hmt || [];
 <h2 id="memory-monitoring">Memory Monitoring</h2>
 <p>Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (<code>webServer</code>) is enabled in frps configuration, memory monitoring is enabled by default.</p>
 <p>Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.</p>
+<p>Starting in v0.73.0, streaming proxies (<code>tcp</code>, <code>http</code>, <code>https</code>, <code>stcp</code>, <code>sudp</code>, <code>tcpmux</code>) report traffic metrics incrementally during active I/O (at most once every 5 seconds on read/write activity by default, with a final flush on close; pending bytes on an idle open connection wait until subsequent I/O or close) to both Dashboard memory monitoring and Prometheus metrics instead of waiting until disconnect. Packet-based <code>udp</code> proxies flush traffic metrics in batches (every 1 second or 64 KiB, with a final flush when the work connection closes).</p>
 <h2 id="metrics-server-recommended">Metrics Server (Recommended)</h2>
 <p><em>Added in v0.72.0</em></p>
 <p>Both <code>frps</code> and <code>frpc</code> support a separate <code>metricsServer</code> listener for health checks, Prometheus metrics, and optional profiling without enabling or exposing the Dashboard or Admin API. It is disabled by default (<code>metricsServer.port = 0</code>) and binds to <code>127.0.0.1</code> unless configured otherwise.</p>
@@ -513,7 +514,7 @@ var _hmt = _hmt || [];
 <li><strong><code>/healthz</code></strong>: Returns an empty HTTP 200 response without authentication. It checks that the HTTP server is responding; it does not indicate whether <code>frpc</code> is connected to <code>frps</code> or whether proxies are ready.</li>
 <li><strong><code>/metrics</code></strong>:
 <ul>
-<li>On <code>frps</code>, setting <code>metricsServer.port</code> automatically enables both Go runtime and frps business Prometheus metrics on <code>/metrics</code>, even when <code>webServer</code> is disabled and <code>enablePrometheus</code> is unset.</li>
+<li>On <code>frps</code>, setting <code>metricsServer.port</code> automatically enables both Go runtime and frps business Prometheus metrics on <code>/metrics</code>, even when <code>webServer</code> is disabled and <code>enablePrometheus</code> is unset. Starting in v0.73.0, per-proxy time series (<code>frp_server_proxy_counts_detailed</code>, <code>frp_server_connection_counts</code>, <code>frp_server_traffic_in</code>, <code>frp_server_traffic_out</code>) for offline proxies with no active connections are cleaned up after 30 minutes offline (checked every 1 minute).</li>
 <li>On <code>frpc</code>, setting <code>metricsServer.port</code> serves Go runtime metrics on <code>/metrics</code>, with no proxy, traffic, or client data.</li>
 </ul>
 </li>
@@ -525,7 +526,7 @@ var _hmt = _hmt || [];
 <p>If you still rely on the legacy frps metrics endpoint, enabling <code>webServer</code> and setting <code>enablePrometheus = true</code> in <code>frps.toml</code> exposes Prometheus metrics at <code>http://{dashboard_addr}/metrics</code>. Migrate health probes, Prometheus scrapes, and profiling to <code>metricsServer</code>; the Dashboard and Admin APIs continue to use <code>webServer</code>.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
+  Last modified December 30, 2026: <a href="https://github.com/gofrp/frp-doc/commit/4e44002a076a1cba2fb8f4ef351384285b020216">docs: sync documentation for frp v0.73.0 (#117) (4e44002)</a>
 </div>
 
 </div>

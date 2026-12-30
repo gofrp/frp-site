@@ -30,8 +30,8 @@
 
   <meta itemprop="name" content="安装">
   <meta itemprop="description" content="关于如何安装 frp 的说明。">
-  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
-  <meta itemprop="wordCount" content="53">
+  <meta itemprop="dateModified" content="2026-12-30T13:07:03+08:00">
+  <meta itemprop="wordCount" content="69">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="安装">
   <meta name="twitter:description" content="关于如何安装 frp 的说明。">
@@ -154,7 +154,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -178,7 +178,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -488,7 +488,9 @@ var _hmt = _hmt || [];
 <p>由于采用 Go 语言编写，因此系统需求与最新的 Go 语言对系统和平台的要求一致，具体请参考 <a href="https://golang.org/doc/install#requirements">Golang System requirements</a>。</p>
 <h2 id="下载">下载</h2>
 <p>您可以从 GitHub 的 <a href="https://github.com/fatedier/frp/releases">Release</a> 页面中下载最新版本的客户端和服务器二进制文件。所有文件都打包在一个压缩包中，还包含了一份完整的配置参数说明。</p>
-<h2 id="部署">部署</h2>
+<p>自 v0.73.0 起，发布的压缩包包含 GitHub 构建来源证明（build provenance attestations）。可使用 GitHub CLI 验证下载的压缩包（请将文件名替换为您实际下载的压缩包）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gh attestation verify frp_0.73.0_linux_amd64.tar.gz -R fatedier/frp
+</span></span></code></pre></div><h2 id="部署">部署</h2>
 <ol>
 <li>解压下载的压缩包。</li>
 <li>将 <code>frpc</code> 复制到内网服务所在的机器上。</li>
@@ -517,7 +519,7 @@ var _hmt = _hmt || [];
             </div>
         </div>
 <div class="td-page-meta__lastmod">
-  最后修改 December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
+  最后修改 December 30, 2026: <a href="https://github.com/gofrp/frp-doc/commit/4e44002a076a1cba2fb8f4ef351384285b020216">docs: sync documentation for frp v0.73.0 (#117) (4e44002)</a>
 </div>
 </div>
 

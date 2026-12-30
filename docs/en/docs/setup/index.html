@@ -30,8 +30,8 @@
 
   <meta itemprop="name" content="Setup">
   <meta itemprop="description" content="Instructions on how to install frp.">
-  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
-  <meta itemprop="wordCount" content="238">
+  <meta itemprop="dateModified" content="2026-12-30T13:07:03+08:00">
+  <meta itemprop="wordCount" content="272">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Setup">
   <meta name="twitter:description" content="Instructions on how to install frp.">
@@ -154,7 +154,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -178,7 +178,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -488,7 +488,9 @@ var _hmt = _hmt || [];
 <p>Since it&rsquo;s written in Go, the system requirements are consistent with the latest Go language requirements for systems and platforms. Please refer to <a href="https://golang.org/doc/install#requirements">Golang System requirements</a> for details.</p>
 <h2 id="download">Download</h2>
 <p>You can download the latest version of client and server binary files from the GitHub <a href="https://github.com/fatedier/frp/releases">Release</a> page. All files are packaged in a compressed archive, which also includes a complete configuration parameter documentation.</p>
-<h2 id="deployment">Deployment</h2>
+<p>Starting in v0.73.0, release archives include GitHub build provenance attestations. You can verify a downloaded archive using the GitHub CLI (replace the filename with the archive you downloaded):</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gh attestation verify frp_0.73.0_linux_amd64.tar.gz -R fatedier/frp
+</span></span></code></pre></div><h2 id="deployment">Deployment</h2>
 <ol>
 <li>Extract the downloaded compressed archive.</li>
 <li>Copy <code>frpc</code> to the machine where the intranet service is located.</li>
@@ -517,7 +519,7 @@ var _hmt = _hmt || [];
             </div>
         </div>
 <div class="td-page-meta__lastmod">
-  Last modified December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
+  Last modified December 30, 2026: <a href="https://github.com/gofrp/frp-doc/commit/4e44002a076a1cba2fb8f4ef351384285b020216">docs: sync documentation for frp v0.73.0 (#117) (4e44002)</a>
 </div>
 </div>
 

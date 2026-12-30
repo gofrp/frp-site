@@ -19,7 +19,7 @@
       <link>/en/docs/features/common/monitor/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>/en/docs/features/common/monitor/</guid>
-      <description>frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.&#xA;Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.&#xA;Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.&#xA;Metrics Server (Recommended) Added in v0.</description>
+      <description>frp provides in-memory monitoring for the frps Dashboard and a dedicated metricsServer listener for health checks, Prometheus metrics, and optional profiling.&#xA;Memory Monitoring Monitoring data stored in memory is primarily used for Dashboard display. When the Dashboard feature (webServer) is enabled in frps configuration, memory monitoring is enabled by default.&#xA;Please note that monitoring data in memory will be cleared after each process restart, or retained for 7 days.&#xA;Starting in v0.</description>
     </item>
     <item>
       <title>Authentication</title>

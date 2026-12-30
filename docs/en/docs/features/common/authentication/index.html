@@ -30,14 +30,14 @@ Configuration Example # frps.toml bindPort = 7000 auth.">
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-12T10:35:28+08:00">
+    <meta property="article:modified_time" content="2026-12-30T13:07:03+08:00">
 
   <meta itemprop="name" content="Authentication">
   <meta itemprop="description" content="Currently, frpc and frps support two authentication methods: token and oidc, with token being the default. These authentication methods allow you to verify communication between the client and server, ensuring that only authorized users can establish connections.
 Token Token authentication is a simple authentication method that only requires configuring the same token in both the frp client (frpc) and server (frps) configuration files.
 Configuration Example # frps.toml bindPort = 7000 auth.">
-  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
-  <meta itemprop="wordCount" content="344">
+  <meta itemprop="dateModified" content="2026-12-30T13:07:03+08:00">
+  <meta itemprop="wordCount" content="441">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Authentication">
   <meta name="twitter:description" content="Currently, frpc and frps support two authentication methods: token and oidc, with token being the default. These authentication methods allow you to verify communication between the client and server, ensuring that only authorized users can establish connections.
@@ -162,7 +162,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -186,7 +186,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -525,6 +525,7 @@ var _hmt = _hmt || [];
 <li>Token files should have appropriate permissions (e.g., 600) to ensure only the user running frp can read them</li>
 <li>Tokens in files will have leading and trailing whitespace automatically trimmed</li>
 <li>tokenSource is resolved at configuration load time and does not support runtime dynamic reloading</li>
+<li>Starting in v0.73.0, <code>auth.tokenSource</code> resolution (on both <code>frpc</code> and <code>frps</code>) uses a default 10-second timeout context so slow or hung sources do not block startup indefinitely (blocking file reads via <code>os.ReadFile</code> are not interruptible by context cancellation)</li>
 </ol>
 <h3 id="loading-token-from-external-command">Loading Token from External Command</h3>
 <p><em>Added in v0.66.0</em></p>
@@ -541,9 +542,11 @@ var _hmt = _hmt || [];
 </span></span></code></pre></div><h4 id="security-notes">Security Notes</h4>
 <p>For security reasons, the <code>exec</code> type tokenSource requires the <code>--allow-unsafe=TokenSourceExec</code> flag when starting frpc.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">frpc -c frpc.toml --allow-unsafe<span class="o">=</span>TokenSourceExec
-</span></span></code></pre></div><h2 id="oidc-openid-connect-authentication">OIDC (OpenID Connect) Authentication</h2>
+</span></span></code></pre></div><p>Starting in v0.73.0, <code>exec</code> <code>tokenSource</code> commands are canceled by the default 10-second timeout (with a 2-second wait delay if child processes keep stdout or stderr open).</p>
+<h2 id="oidc-openid-connect-authentication">OIDC (OpenID Connect) Authentication</h2>
 <p>OIDC authentication is an open standard-based authentication method that uses OIDC providers for identity verification.</p>
 <p>The verification process follows <a href="https://tools.ietf.org/html/rfc6749#section-4.4">Client Credentials Grant</a>.</p>
+<p>Starting in v0.73.0, OIDC operations—including <code>auth.oidc.tokenSource</code> resolution, token fetches, discovery, background JWKS refreshes, and token verification—enforce a default 10-second timeout so slow or hung providers or commands do not block startup or login indefinitely.</p>
 <h3 id="configuration-example-1">Configuration Example</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frps.toml</span>
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">method</span> <span class="p">=</span> <span class="s2">&#34;oidc&#34;</span>
@@ -557,7 +560,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">oidc</span><span class="p">.</span><span class="nx">tokenEndpointURL</span> <span class="p">=</span> <span class="s2">&#34;https://example-oidc-endpoint.com/oauth2/v2.0/token&#34;</span>
 </span></span></code></pre></div>
 	<div class="td-page-meta__lastmod">
-  Last modified December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
+  Last modified December 30, 2026: <a href="https://github.com/gofrp/frp-doc/commit/4e44002a076a1cba2fb8f4ef351384285b020216">docs: sync documentation for frp v0.73.0 (#117) (4e44002)</a>
 </div>
 
 </div>

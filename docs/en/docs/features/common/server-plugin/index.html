@@ -32,15 +32,15 @@ RPC Requests After receiving operation requests, server plugins can give three t
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-12T10:35:28+08:00">
+    <meta property="article:modified_time" content="2026-12-30T13:07:03+08:00">
 
   <meta itemprop="name" content="Server Plugin">
   <meta itemprop="description" content="The purpose of frp server plugins is to extend the capabilities of the frp server without intruding on its own code.
 frp server plugins run as separate processes and listen on a port, providing RPC interfaces externally to respond to frps requests.
 Before executing certain operations, frps will send RPC requests to server plugins according to configuration, and execute corresponding operations based on the plugin’s response.
 RPC Requests After receiving operation requests, server plugins can give three types of responses:">
-  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
-  <meta itemprop="wordCount" content="650">
+  <meta itemprop="dateModified" content="2026-12-30T13:07:03+08:00">
+  <meta itemprop="wordCount" content="701">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Server Plugin">
   <meta name="twitter:description" content="The purpose of frp server plugins is to extend the capabilities of the frp server without intruding on its own code.
@@ -166,7 +166,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -190,7 +190,7 @@ var _hmt = _hmt || [];
     aria-label="Search this site…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -527,6 +527,7 @@ Request Header
 X-Frp-Reqid: For tracking requests
 </code></pre><p>Response</p>
 <p>Any non-200 return is considered a request exception.</p>
+<p>Starting in v0.73.0, successful (<code>200 OK</code>) plugin responses must fit within 4 MiB, including any rewritten content.</p>
 <p>Reject operation execution</p>
 <pre tabindex="0"><code>{
     &#34;reject&#34;: true,
@@ -664,6 +665,7 @@ X-Frp-Reqid: For tracking requests
 </span></span><span class="line"><span class="cl"><span class="nx">addr</span> <span class="p">=</span> <span class="s2">&#34;127.0.0.1:9000&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">path</span> <span class="p">=</span> <span class="s2">&#34;/handler&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="nx">ops</span> <span class="p">=</span> <span class="p">[</span><span class="s2">&#34;Login&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">timeoutSeconds</span> <span class="p">=</span> <span class="mi">30</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">httpPlugins</span><span class="p">]]</span>
 </span></span><span class="line"><span class="cl"><span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;port-manager&#34;</span>
@@ -674,7 +676,8 @@ X-Frp-Reqid: For tracking requests
 <li>addr: Network address the plugin listens on, supports HTTP and HTTPS, defaults to HTTP.</li>
 <li>path: Request path the plugin listens on.</li>
 <li>ops: List of operations the plugin needs to handle, multiple ops separated by commas.</li>
-<li>tls_verify: If using HTTPS protocol, supports ignoring TLS identity verification.</li>
+<li>tlsVerify: When using HTTPS, set to <code>true</code> to verify the plugin&rsquo;s TLS certificate; default is <code>false</code>.</li>
+<li>timeoutSeconds: Per-request timeout in seconds, including reading the response body (added in v0.73.0). Omitting it or setting <code>0</code> defaults to <code>30</code>; negative values are invalid.</li>
 </ul>
 <h2 id="metadata">Metadata</h2>
 <p>To reduce code modifications in frps while improving the extensibility of management plugins, the concept of custom metadata is introduced in frpc configuration files. Metadata will be sent to plugins when making RPC requests.</p>
@@ -695,7 +698,7 @@ remotePort = 6000
 metadatas.id = &#34;123&#34;
 </code></pre>
 	<div class="td-page-meta__lastmod">
-  Last modified December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
+  Last modified December 30, 2026: <a href="https://github.com/gofrp/frp-doc/commit/4e44002a076a1cba2fb8f4ef351384285b020216">docs: sync documentation for frp v0.73.0 (#117) (4e44002)</a>
 </div>
 
 </div>

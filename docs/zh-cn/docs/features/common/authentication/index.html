@@ -25,7 +25,7 @@ frp 支持使用 tokenSource 从文件中加载认证 token，而不是在配置
 配置方式 tokenSource 与 token 字段互斥，只能选择其中一种方式配置。
 服务端配置示例：
 # frps.toml bindPort = 7000 auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/server_token&#34; 客户端配置示例：
-# frpc.toml auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/client_token&#34; 注意事项 token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取 文件中的 token 会自动去除首尾空白字符 tokenSource 在配置加载时解析，不支持运行时动态重新加载 通过外部命令获取 Token Added in v0.">
+# frpc.toml auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/client_token&#34; 注意事项 token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取 文件中的 token 会自动去除首尾空白字符 tokenSource 在配置加载时解析，不支持运行时动态重新加载 自 v0.">
 <meta property="og:url" content="/zh-cn/docs/features/common/authentication/">
   <meta property="og:site_name" content="frp">
   <meta property="og:title" content="身份认证">
@@ -36,11 +36,11 @@ frp 支持使用 tokenSource 从文件中加载认证 token，而不是在配置
 配置方式 tokenSource 与 token 字段互斥，只能选择其中一种方式配置。
 服务端配置示例：
 # frps.toml bindPort = 7000 auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/server_token&#34; 客户端配置示例：
-# frpc.toml auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/client_token&#34; 注意事项 token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取 文件中的 token 会自动去除首尾空白字符 tokenSource 在配置加载时解析，不支持运行时动态重新加载 通过外部命令获取 Token Added in v0.">
+# frpc.toml auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/client_token&#34; 注意事项 token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取 文件中的 token 会自动去除首尾空白字符 tokenSource 在配置加载时解析，不支持运行时动态重新加载 自 v0.">
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-12T10:35:28+08:00">
+    <meta property="article:modified_time" content="2026-12-30T13:07:03+08:00">
 
   <meta itemprop="name" content="身份认证">
   <meta itemprop="description" content="目前 frpc 和 frps 之间支持两种身份验证方式，token 和 oidc，默认为 token。这些认证方式允许您验证客户端与服务端之间的通信，并确保只有授权用户能够建立连接。
@@ -50,9 +50,9 @@ frp 支持使用 tokenSource 从文件中加载认证 token，而不是在配置
 配置方式 tokenSource 与 token 字段互斥，只能选择其中一种方式配置。
 服务端配置示例：
 # frps.toml bindPort = 7000 auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/server_token&#34; 客户端配置示例：
-# frpc.toml auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/client_token&#34; 注意事项 token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取 文件中的 token 会自动去除首尾空白字符 tokenSource 在配置加载时解析，不支持运行时动态重新加载 通过外部命令获取 Token Added in v0.">
-  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
-  <meta itemprop="wordCount" content="171">
+# frpc.toml auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/client_token&#34; 注意事项 token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取 文件中的 token 会自动去除首尾空白字符 tokenSource 在配置加载时解析，不支持运行时动态重新加载 自 v0.">
+  <meta itemprop="dateModified" content="2026-12-30T13:07:03+08:00">
+  <meta itemprop="wordCount" content="202">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="身份认证">
   <meta name="twitter:description" content="目前 frpc 和 frps 之间支持两种身份验证方式，token 和 oidc，默认为 token。这些认证方式允许您验证客户端与服务端之间的通信，并确保只有授权用户能够建立连接。
@@ -62,7 +62,7 @@ frp 支持使用 tokenSource 从文件中加载认证 token，而不是在配置
 配置方式 tokenSource 与 token 字段互斥，只能选择其中一种方式配置。
 服务端配置示例：
 # frps.toml bindPort = 7000 auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/server_token&#34; 客户端配置示例：
-# frpc.toml auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/client_token&#34; 注意事项 token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取 文件中的 token 会自动去除首尾空白字符 tokenSource 在配置加载时解析，不支持运行时动态重新加载 通过外部命令获取 Token Added in v0.">
+# frpc.toml auth.tokenSource.type = &#34;file&#34; auth.tokenSource.file.path = &#34;/etc/frp/client_token&#34; 注意事项 token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取 文件中的 token 会自动去除首尾空白字符 tokenSource 在配置加载时解析，不支持运行时动态重新加载 自 v0.">
 
 
 
@@ -182,7 +182,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -206,7 +206,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -545,6 +545,7 @@ var _hmt = _hmt || [];
 <li>token 文件应该设置适当的权限（如 600），确保只有运行 frp 的用户可以读取</li>
 <li>文件中的 token 会自动去除首尾空白字符</li>
 <li>tokenSource 在配置加载时解析，不支持运行时动态重新加载</li>
+<li>自 v0.73.0 起，<code>auth.tokenSource</code> 解析（在 <code>frpc</code> 和 <code>frps</code> 上）默认使用 10 秒超时上下文，以避免缓慢或卡住的数据源无限阻塞启动（<code>os.ReadFile</code> 的阻塞式文件读取无法被上下文取消中断）</li>
 </ol>
 <h3 id="通过外部命令获取-token">通过外部命令获取 Token</h3>
 <p><em>Added in v0.66.0</em></p>
@@ -561,9 +562,11 @@ var _hmt = _hmt || [];
 </span></span></code></pre></div><h4 id="安全注意事项">安全注意事项</h4>
 <p>出于安全考虑，<code>exec</code> 类型的 tokenSource 需要在启动 frpc 时添加 <code>--allow-unsafe=TokenSourceExec</code> 参数才能启用。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">frpc -c frpc.toml --allow-unsafe<span class="o">=</span>TokenSourceExec
-</span></span></code></pre></div><h2 id="oidc-openid-connect-身份认证">OIDC (OpenID Connect) 身份认证</h2>
+</span></span></code></pre></div><p>自 v0.73.0 起，<code>exec</code> 类型的 <code>tokenSource</code> 命令会受到该默认 10 秒超时限制并在超时时取消（如果子进程仍占用标准输出或标准错误，则额外等待 2 秒）。</p>
+<h2 id="oidc-openid-connect-身份认证">OIDC (OpenID Connect) 身份认证</h2>
 <p>OIDC 身份认证是一种基于开放标准的身份认证方式，它通过使用 OIDC 提供者进行身份验证。</p>
 <p>验证流程参考 <a href="https://tools.ietf.org/html/rfc6749#section-4.4">Client Credentials Grant</a>。</p>
+<p>自 v0.73.0 起，OIDC 相关操作（包括 <code>auth.oidc.tokenSource</code> 解析、令牌获取、发现端点请求、后台 JWKS 刷新与令牌校验）均默认使用 10 秒超时，以避免缓慢或卡住的提供商或命令无限阻塞启动或登录。</p>
 <h3 id="配置示例-1">配置示例</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># frps.toml</span>
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">method</span> <span class="p">=</span> <span class="s2">&#34;oidc&#34;</span>
@@ -577,7 +580,7 @@ var _hmt = _hmt || [];
 </span></span><span class="line"><span class="cl"><span class="nx">auth</span><span class="p">.</span><span class="nx">oidc</span><span class="p">.</span><span class="nx">tokenEndpointURL</span> <span class="p">=</span> <span class="s2">&#34;https://example-oidc-endpoint.com/oauth2/v2.0/token&#34;</span>
 </span></span></code></pre></div>
 	<div class="td-page-meta__lastmod">
-  最后修改 December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
+  最后修改 December 30, 2026: <a href="https://github.com/gofrp/frp-doc/commit/4e44002a076a1cba2fb8f4ef351384285b020216">docs: sync documentation for frp v0.73.0 (#117) (4e44002)</a>
 </div>
 
 </div>

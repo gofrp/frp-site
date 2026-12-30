@@ -21,44 +21,48 @@
 <meta name="description" content="frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 metricsServer。
 内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（webServer）后，内存监控默认启用。
 请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。
+自 v0.73.0 起，流式代理（tcp、http、https、stcp、sudp、tcpmux）会在活跃 I/O 期间增量上报流量指标（在发生读写时默认每 5 秒最多上报一次，并在关闭时执行最终刷新；若连接保持打开但变为空闲，未上报的字节会在下次读写或连接关闭时刷新），同时更新 Dashboard 内存监控与 Prometheus 指标，而不再等到连接断开才统计。基于数据包的 udp 代理会按批次刷新流量指标（每 1 秒或 64 KiB 刷新一次，并在工作连接关闭时执行最终刷新）。
 独立监控端口 metricsServer（推荐） Added in v0.72.0
 frps 和 frpc 均支持通过独立的 metricsServer 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（metricsServer.port = 0），未指定地址时仅监听 127.0.0.1。
 在 frps.toml（或 frpc.toml）中配置如下：
-metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.tls.certFile = &#34;metrics.crt&#34; # metricsServer.tls.keyFile = &#34;metrics.key&#34; # pprof 默认关闭，需显式开启： # metricsServer.pprofEnable = true /healthz：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 frpc 已连上 frps 或代理已就绪。 /metrics： 在 frps 上，只要配置了 metricsServer.">
+metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.">
 <meta property="og:url" content="/zh-cn/docs/features/common/monitor/">
   <meta property="og:site_name" content="frp">
   <meta property="og:title" content="监控">
   <meta property="og:description" content="frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 metricsServer。
 内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（webServer）后，内存监控默认启用。
 请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。
+自 v0.73.0 起，流式代理（tcp、http、https、stcp、sudp、tcpmux）会在活跃 I/O 期间增量上报流量指标（在发生读写时默认每 5 秒最多上报一次，并在关闭时执行最终刷新；若连接保持打开但变为空闲，未上报的字节会在下次读写或连接关闭时刷新），同时更新 Dashboard 内存监控与 Prometheus 指标，而不再等到连接断开才统计。基于数据包的 udp 代理会按批次刷新流量指标（每 1 秒或 64 KiB 刷新一次，并在工作连接关闭时执行最终刷新）。
 独立监控端口 metricsServer（推荐） Added in v0.72.0
 frps 和 frpc 均支持通过独立的 metricsServer 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（metricsServer.port = 0），未指定地址时仅监听 127.0.0.1。
 在 frps.toml（或 frpc.toml）中配置如下：
-metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.tls.certFile = &#34;metrics.crt&#34; # metricsServer.tls.keyFile = &#34;metrics.key&#34; # pprof 默认关闭，需显式开启： # metricsServer.pprofEnable = true /healthz：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 frpc 已连上 frps 或代理已就绪。 /metrics： 在 frps 上，只要配置了 metricsServer.">
+metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.">
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="docs">
-    <meta property="article:modified_time" content="2026-12-12T10:35:28+08:00">
+    <meta property="article:modified_time" content="2026-12-30T13:07:03+08:00">
 
   <meta itemprop="name" content="监控">
   <meta itemprop="description" content="frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 metricsServer。
 内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（webServer）后，内存监控默认启用。
 请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。
+自 v0.73.0 起，流式代理（tcp、http、https、stcp、sudp、tcpmux）会在活跃 I/O 期间增量上报流量指标（在发生读写时默认每 5 秒最多上报一次，并在关闭时执行最终刷新；若连接保持打开但变为空闲，未上报的字节会在下次读写或连接关闭时刷新），同时更新 Dashboard 内存监控与 Prometheus 指标，而不再等到连接断开才统计。基于数据包的 udp 代理会按批次刷新流量指标（每 1 秒或 64 KiB 刷新一次，并在工作连接关闭时执行最终刷新）。
 独立监控端口 metricsServer（推荐） Added in v0.72.0
 frps 和 frpc 均支持通过独立的 metricsServer 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（metricsServer.port = 0），未指定地址时仅监听 127.0.0.1。
 在 frps.toml（或 frpc.toml）中配置如下：
-metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.tls.certFile = &#34;metrics.crt&#34; # metricsServer.tls.keyFile = &#34;metrics.key&#34; # pprof 默认关闭，需显式开启： # metricsServer.pprofEnable = true /healthz：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 frpc 已连上 frps 或代理已就绪。 /metrics： 在 frps 上，只要配置了 metricsServer.">
-  <meta itemprop="dateModified" content="2026-12-12T10:35:28+08:00">
-  <meta itemprop="wordCount" content="158">
+metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.">
+  <meta itemprop="dateModified" content="2026-12-30T13:07:03+08:00">
+  <meta itemprop="wordCount" content="182">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="监控">
   <meta name="twitter:description" content="frp 提供用于 frps Dashboard 展示的内存监控，以及用于健康检查、Prometheus 指标与可选性能分析（pprof）的独立监听端口 metricsServer。
 内存监控 内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（webServer）后，内存监控默认启用。
 请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。
+自 v0.73.0 起，流式代理（tcp、http、https、stcp、sudp、tcpmux）会在活跃 I/O 期间增量上报流量指标（在发生读写时默认每 5 秒最多上报一次，并在关闭时执行最终刷新；若连接保持打开但变为空闲，未上报的字节会在下次读写或连接关闭时刷新），同时更新 Dashboard 内存监控与 Prometheus 指标，而不再等到连接断开才统计。基于数据包的 udp 代理会按批次刷新流量指标（每 1 秒或 64 KiB 刷新一次，并在工作连接关闭时执行最终刷新）。
 独立监控端口 metricsServer（推荐） Added in v0.72.0
 frps 和 frpc 均支持通过独立的 metricsServer 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（metricsServer.port = 0），未指定地址时仅监听 127.0.0.1。
 在 frps.toml（或 frpc.toml）中配置如下：
-metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.tls.certFile = &#34;metrics.crt&#34; # metricsServer.tls.keyFile = &#34;metrics.key&#34; # pprof 默认关闭，需显式开启： # metricsServer.pprofEnable = true /healthz：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 frpc 已连上 frps 或代理已就绪。 /metrics： 在 frps 上，只要配置了 metricsServer.">
+metricsServer.addr = &#34;127.0.0.1&#34; metricsServer.port = 7501 metricsServer.user = &#34;monitor&#34; metricsServer.password = &#34;change-me&#34; # 可选 TLS，与 webServer 相互独立： # metricsServer.">
 
 
 
@@ -178,7 +182,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -202,7 +206,7 @@ var _hmt = _hmt || [];
     aria-label="站内搜索…"
     autocomplete="off"
     
-    data-offline-search-index-json-src="/offline-search-index.573407f4737564274e51e7a17cf8d2fa.json"
+    data-offline-search-index-json-src="/offline-search-index.f10c5a463acc5ee49ab145a4ac0c7f66.json"
     data-offline-search-base-href="/"
     data-offline-search-max-results="10"
   >
@@ -508,6 +512,7 @@ var _hmt = _hmt || [];
 <h2 id="内存监控">内存监控</h2>
 <p>内存中存储的监控数据主要用于 Dashboard 展示。当在 frps 配置中开启 Dashboard（<code>webServer</code>）后，内存监控默认启用。</p>
 <p>请注意，内存中的监控数据在每次重启进程后会被清空，最多保留 7 天。</p>
+<p>自 v0.73.0 起，流式代理（<code>tcp</code>、<code>http</code>、<code>https</code>、<code>stcp</code>、<code>sudp</code>、<code>tcpmux</code>）会在活跃 I/O 期间增量上报流量指标（在发生读写时默认每 5 秒最多上报一次，并在关闭时执行最终刷新；若连接保持打开但变为空闲，未上报的字节会在下次读写或连接关闭时刷新），同时更新 Dashboard 内存监控与 Prometheus 指标，而不再等到连接断开才统计。基于数据包的 <code>udp</code> 代理会按批次刷新流量指标（每 1 秒或 64 KiB 刷新一次，并在工作连接关闭时执行最终刷新）。</p>
 <h2 id="独立监控端口-metricsserver推荐">独立监控端口 <code>metricsServer</code>（推荐）</h2>
 <p><em>Added in v0.72.0</em></p>
 <p><code>frps</code> 和 <code>frpc</code> 均支持通过独立的 <code>metricsServer</code> 监听端口提供健康检查、Prometheus 指标与可选 pprof 接口，无需开启或暴露 Dashboard 和管理 API。该端口默认关闭（<code>metricsServer.port = 0</code>），未指定地址时仅监听 <code>127.0.0.1</code>。</p>
@@ -525,7 +530,7 @@ var _hmt = _hmt || [];
 <li><strong><code>/healthz</code></strong>：无需认证，返回空的 HTTP 200 响应。仅用于检测 HTTP 服务本身是否存活，不代表 <code>frpc</code> 已连上 <code>frps</code> 或代理已就绪。</li>
 <li><strong><code>/metrics</code></strong>：
 <ul>
-<li>在 <code>frps</code> 上，只要配置了 <code>metricsServer.port</code>，就会自动开启运行时与业务 Prometheus 指标，无需启用 <code>webServer</code> 或设置 <code>enablePrometheus</code>。</li>
+<li>在 <code>frps</code> 上，只要配置了 <code>metricsServer.port</code>，就会自动开启运行时与业务 Prometheus 指标，无需启用 <code>webServer</code> 或设置 <code>enablePrometheus</code>。自 v0.73.0 起，已离线且无活跃连接的代理的按代理维度时间序列（<code>frp_server_proxy_counts_detailed</code>、<code>frp_server_connection_counts</code>、<code>frp_server_traffic_in</code>、<code>frp_server_traffic_out</code>）会在离线满 30 分钟后被清理（每 1 分钟检查一次）。</li>
 <li>在 <code>frpc</code> 上，配置 <code>metricsServer.port</code> 后会在 <code>/metrics</code> 仅暴露 Go 运行时指标，不包含代理、流量或客户端业务数据。</li>
 </ul>
 </li>
@@ -537,7 +542,7 @@ var _hmt = _hmt || [];
 <p>如仍需使用旧版接口，可在 <code>frps.toml</code> 中启用 <code>webServer</code> 并设置 <code>enablePrometheus = true</code>，通过 <code>http://{dashboard_addr}/metrics</code> 获取监控数据。建议将健康探针、Prometheus 采集与 pprof 迁移至 <code>metricsServer</code>，Dashboard 与管理 API 继续使用 <code>webServer</code>。</p>
 
 	<div class="td-page-meta__lastmod">
-  最后修改 December 12, 2026: <a href="https://github.com/gofrp/frp-doc/commit/baf1878655a56b64f23b8cd90120bf01aa756676">docs: update tcpmux httpconnect auth fields for v0.72.1 (#116) (baf1878)</a>
+  最后修改 December 30, 2026: <a href="https://github.com/gofrp/frp-doc/commit/4e44002a076a1cba2fb8f4ef351384285b020216">docs: sync documentation for frp v0.73.0 (#117) (4e44002)</a>
 </div>
 
 </div>
